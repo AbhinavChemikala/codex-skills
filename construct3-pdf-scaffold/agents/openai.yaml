@@ -1,0 +1,4 @@
+interface:
+  display_name: "Construct 3 PDF Scaffold"
+  short_description: "Create C3 projects from story PDFs"
+  default_prompt: "Use $pdf to read this PDF, then use $construct3-pdf-scaffold to create a Construct 3 project scaffold with the bundled goat project template."

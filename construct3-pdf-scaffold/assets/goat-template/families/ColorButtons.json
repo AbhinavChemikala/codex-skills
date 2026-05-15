@@ -1,0 +1,44 @@
+{
+	"name": "ColorButtons",
+	"plugin-id": "Sprite",
+	"sid": 392426785582535,
+	"instanceVariables": [
+		{
+			"name": "IsGreen",
+			"type": "boolean",
+			"desc": "",
+			"show": true,
+			"sid": 296842274854487
+		},
+		{
+			"name": "OrgX",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 485664636454050
+		},
+		{
+			"name": "OrgY",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 342617404493086
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 852714938887995
+		},
+		{
+			"behaviorId": "Sin",
+			"name": "Sine",
+			"sid": 792599296188868
+		}
+	],
+	"effectTypes": [],
+	"members": [
+		"Rectangle4"
+	]
+}

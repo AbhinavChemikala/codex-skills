@@ -1,0 +1,23 @@
+{
+	"name": "Pop",
+	"plugin-id": "Particles",
+	"sid": 432453118419151,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"image": {
+		"width": 206,
+		"height": 206,
+		"originX": 0.5,
+		"originY": 0.5,
+		"originalSource": "",
+		"exportFormat": "lossless",
+		"exportQuality": 0.8,
+		"fileType": "image/png",
+		"imageSpriteId": 6313187,
+		"useCollisionPoly": true,
+		"tag": ""
+	}
+}

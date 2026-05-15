@@ -1,0 +1,694 @@
+{
+	"name": "ES_Scene4",
+	"events": [
+		{
+			"eventType": "variable",
+			"name": "feathersDropped",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 997153088866415
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "GlobalSheet"
+		},
+		{
+			"eventType": "variable",
+			"name": "requiredFeathers",
+			"type": "number",
+			"initialValue": "3",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 130204123818488
+		},
+		{
+			"eventType": "variable",
+			"name": "scene4State",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 123683151422780
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Setup",
+			"description": "Scene 4 startup media preparation.",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 720345540929123
+						}
+					],
+					"actions": [
+						{
+							"id": "set-source-2",
+							"objectClass": "Video",
+							"sid": 227605188673477,
+							"disabled": true,
+							"parameters": {
+								"primary-source": "\"Scene 04 n1_compressed.mp4\"",
+								"primary-format": "mp4-h264",
+								"secondary-source": "\"\"",
+								"secondary-format": "webm-vp9"
+							}
+						}
+					],
+					"sid": 810203609289890,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 936467718179496,
+									"parameters": {
+										"variable": "scene4State",
+										"value": "0"
+									}
+								}
+							],
+							"sid": 663024735973931
+						}
+					]
+				}
+			]
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Feather Activity",
+			"description": "Bird trigger taps, feather spawning, and feather motion setup.",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-touched-object",
+							"objectClass": "Touch",
+							"sid": 478707327533678,
+							"parameters": {
+								"object": "TouchBirdTrigger",
+								"type": "start"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 869902354136993,
+							"parameters": {
+								"variable": "scene4State",
+								"comparison": 0,
+								"value": "2"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 100738288887257,
+							"parameters": {
+								"variable": "feathersDropped",
+								"comparison": 2,
+								"value": "requiredFeathers"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 785486468565978,
+							"parameters": {
+								"variable": "feathersDropped",
+								"value": "1"
+							}
+						},
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 406922063194246,
+							"parameters": {
+								"object-to-create": "feather",
+								"layer": "\"S4_Game\"",
+								"x": "TouchBirdTrigger.X",
+								"y": "TouchBirdTrigger.Y+10",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-scale",
+							"objectClass": "feather",
+							"sid": 469831184809033,
+							"parameters": {
+								"scale": "0.08"
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "feather",
+							"sid": 585642264278651,
+							"parameters": {
+								"opacity": "100"
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "feather",
+							"sid": 254824566906023,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetY",
+								"end-value": "864",
+								"time": "2",
+								"ease": "easeinoutsine",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "set-enabled",
+							"objectClass": "feather",
+							"sid": 197964258267075,
+							"behaviorType": "Rotate",
+							"parameters": {
+								"state": "enabled"
+							}
+						},
+						{
+							"id": "set-speed",
+							"objectClass": "feather",
+							"sid": 486485556273570,
+							"behaviorType": "Rotate",
+							"parameters": {
+								"speed": "120"
+							}
+						},
+						{
+							"id": "set-active",
+							"objectClass": "feather",
+							"sid": 951638395424847,
+							"behaviorType": "Sine",
+							"parameters": {
+								"state": "active"
+							}
+						},
+						{
+							"id": "set-magnitude",
+							"objectClass": "feather",
+							"sid": 465737033188627,
+							"behaviorType": "Sine",
+							"parameters": {
+								"magnitude": "20"
+							}
+						},
+						{
+							"id": "set-period",
+							"objectClass": "feather",
+							"sid": 170551215379130,
+							"behaviorType": "Sine",
+							"parameters": {
+								"period": "4"
+							}
+						}
+					],
+					"sid": 414929068244495,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 597057424040527,
+									"parameters": {
+										"variable": "feathersDropped",
+										"comparison": 0,
+										"value": "requiredFeathers"
+									}
+								},
+								{
+									"id": "pick-by-evaluate",
+									"objectClass": "System",
+									"sid": 743150198768281,
+									"parameters": {
+										"object": "ArrowPrompt",
+										"expression": "ArrowPrompt.LayerName = \"S4_Game\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 558569701605593,
+									"parameters": {
+										"variable": "scene4State",
+										"value": "3"
+									}
+								},
+								{
+									"id": "destroy",
+									"objectClass": "ArrowPrompt",
+									"sid": 489098914376005
+								}
+							],
+							"sid": 240402854650246
+						}
+					]
+				}
+			]
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Video And Scene Flow",
+			"description": "Video playback hooks, narration progression, and scene completion.",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-playback-event",
+							"objectClass": "Video",
+							"sid": 659787966121013,
+							"parameters": {
+								"event": "can-play-through"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "play",
+							"objectClass": "Video",
+							"sid": 534935067698630
+						},
+						{
+							"id": "set-layer-visible",
+							"objectClass": "System",
+							"sid": 691586767385624,
+							"parameters": {
+								"layer": "\"UI\"",
+								"visibility": "visible"
+							}
+						}
+					],
+					"sid": 452010640149417,
+					"disabled": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "pick-by-comparison",
+									"objectClass": "System",
+									"sid": 199002269410329,
+									"parameters": {
+										"object": "fade",
+										"expression": "fade.loader",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "tween-one-property",
+									"objectClass": "fade",
+									"sid": 938257080346709,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetOpacity",
+										"end-value": "0",
+										"time": ".5",
+										"ease": "default",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 201857398973568,
+							"disabled": true
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-playing",
+							"objectClass": "Video",
+							"sid": 192584694019614
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 965017141946755,
+							"parameters": {
+								"variable": "currentScene",
+								"comparison": 0,
+								"value": "4"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "log",
+							"objectClass": "Browser",
+							"sid": 895331042033085,
+							"parameters": {
+								"type": "log",
+								"message": "Video.PlaybackTime"
+							}
+						}
+					],
+					"sid": 450051354876587,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 689674249764544,
+									"parameters": {
+										"first-value": "Video.PlaybackTime",
+										"comparison": 5,
+										"second-value": "127.841"
+									}
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 649609959449780
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 304276457851899,
+									"parameters": {
+										"variable": "scene4State",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "pick-by-evaluate",
+									"objectClass": "System",
+									"sid": 487160960141216,
+									"parameters": {
+										"object": "ArrowPrompt",
+										"expression": "ArrowPrompt.LayerName = \"S4_Game\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "pause",
+									"objectClass": "Video",
+									"sid": 178661096212127
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 569216821141256,
+									"disabled": true,
+									"parameters": {
+										"variable": "scene3State",
+										"value": "2"
+									}
+								},
+								{
+									"id": "set-opacity",
+									"objectClass": "ArrowPrompt",
+									"sid": 179500771587345,
+									"parameters": {
+										"opacity": "100"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 833690028956003,
+									"parameters": {
+										"variable": "scene4State",
+										"value": "2"
+									}
+								}
+							],
+							"sid": 754436330095879
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 430753175328535,
+									"parameters": {
+										"first-value": "Video.PlaybackTime",
+										"comparison": 5,
+										"second-value": "140.680"
+									}
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 289062664773926
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 186813495537846,
+									"parameters": {
+										"variable": "scene4State",
+										"comparison": 0,
+										"value": "3"
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "IncrementScene",
+									"sid": 511755711398650
+								}
+							],
+							"sid": 627565862246461
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 206235876601305,
+									"parameters": {
+										"first-value": "Video.PlaybackTime",
+										"comparison": 5,
+										"second-value": "33.7"
+									}
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 668140907109143
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 166232213276939,
+									"parameters": {
+										"variable": "scene4State",
+										"comparison": 0,
+										"value": "3"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "pause",
+									"objectClass": "Video",
+									"sid": 141938813667072
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 828725864460647,
+									"parameters": {
+										"variable": "scene4State",
+										"value": "0"
+									}
+								}
+							],
+							"sid": 852635871602549,
+							"disabled": true
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 660510128246133,
+							"parameters": {
+								"variable": "scene4State",
+								"comparison": 0,
+								"value": "3"
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 882378801477548
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 863229635572503,
+							"parameters": {
+								"variable": "currentScene",
+								"comparison": 0,
+								"value": "4"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "play",
+							"objectClass": "Video",
+							"sid": 531649803963957
+						},
+						{
+							"id": "log",
+							"objectClass": "Browser",
+							"sid": 343014299205892,
+							"parameters": {
+								"type": "log",
+								"message": "\"Resume\""
+							}
+						}
+					],
+					"sid": 927003123232585
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 519206085163209,
+							"parameters": {
+								"variable": "scene4State",
+								"comparison": 0,
+								"value": "6"
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 139832870254164
+						}
+					],
+					"actions": [
+						{
+							"id": "play",
+							"objectClass": "Video",
+							"sid": 632110910721232
+						},
+						{
+							"id": "log",
+							"objectClass": "Browser",
+							"sid": 231234947331925,
+							"parameters": {
+								"type": "log",
+								"message": "\"Resume\""
+							}
+						}
+					],
+					"sid": 278241559652689,
+					"disabled": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "has-ended",
+							"objectClass": "Video",
+							"sid": 855229383507871
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 425734322777312,
+							"parameters": {
+								"variable": "currentScene",
+								"comparison": 0,
+								"value": "4"
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 128431876102100
+						}
+					],
+					"actions": [
+						{
+							"id": "log",
+							"objectClass": "Browser",
+							"sid": 997848857316604,
+							"parameters": {
+								"type": "log",
+								"message": "\"Ended\""
+							}
+						},
+						{
+							"id": "go-to-nextprevious-layout",
+							"objectClass": "System",
+							"sid": 242125322254182,
+							"disabled": true,
+							"parameters": {
+								"which": "next"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 568102337616105,
+							"disabled": true,
+							"parameters": {
+								"variable": "sceneState",
+								"value": "5"
+							}
+						}
+					],
+					"sid": 986320751811823
+				}
+			]
+		}
+	],
+	"sid": 847259288281135
+}

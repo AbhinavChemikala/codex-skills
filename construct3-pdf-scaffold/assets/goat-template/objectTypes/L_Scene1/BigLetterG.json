@@ -1,0 +1,76 @@
+{
+	"name": "BigLetterG",
+	"plugin-id": "Sprite",
+	"sid": 280200022465357,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 906131509816907
+		},
+		{
+			"behaviorId": "Fade",
+			"name": "Fade",
+			"sid": 479080309278512
+		},
+		{
+			"behaviorId": "Sin",
+			"name": "Sine",
+			"sid": 462181728620027
+		}
+	],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 512,
+						"height": 512,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 8963232,
+						"collisionPoly": {
+							"points": [
+								0.4609375,
+								0.05859375,
+								0.537109375,
+								0.05859375,
+								0.939453125,
+								0.462890625,
+								0.939453125,
+								0.53515625,
+								0.537109375,
+								0.939453125,
+								0.4609375,
+								0.939453125,
+								0.05859375,
+								0.5390625,
+								0.05859375,
+								0.458984375
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 453506147229685,
+				"name": "Default",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

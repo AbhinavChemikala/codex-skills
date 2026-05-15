@@ -1,0 +1,64 @@
+{
+	"name": "panels6",
+	"plugin-id": "Sprite",
+	"sid": 951129349408738,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 512,
+						"height": 512,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 1480160,
+						"collisionPoly": {
+							"points": [
+								0.349609375,
+								0.08203125,
+								0.837890625,
+								0.09375,
+								0.921875,
+								0.484375,
+								0.908203125,
+								0.72265625,
+								0.833984375,
+								0.83984375,
+								0.162109375,
+								0.82421875,
+								0.095703125,
+								0.59375,
+								0.091796875,
+								0.263671875,
+								0.140625,
+								0.109375,
+								0.21484375,
+								0.087890625
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 473224998197386,
+				"name": "Default",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

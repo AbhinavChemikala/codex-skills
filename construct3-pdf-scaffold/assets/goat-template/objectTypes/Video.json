@@ -1,0 +1,10 @@
+{
+	"name": "Video",
+	"plugin-id": "video",
+	"sid": 907828626142827,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": []
+}

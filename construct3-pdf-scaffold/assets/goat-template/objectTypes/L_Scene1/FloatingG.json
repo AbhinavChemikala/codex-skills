@@ -1,0 +1,113 @@
+{
+	"name": "FloatingG",
+	"plugin-id": "Sprite",
+	"sid": 349045096316042,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "orgX",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 331997495417779
+		},
+		{
+			"name": "orgY",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 116604181009525
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Sin",
+			"name": "Sine",
+			"sid": 977725978658459
+		},
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 357260445345968
+		},
+		{
+			"behaviorId": "Fade",
+			"name": "Fade",
+			"sid": 141646263938160
+		}
+	],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 512,
+						"height": 512,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 3156052,
+						"collisionPoly": {
+							"points": [
+								0.4609375,
+								0.05859375,
+								0.537109375,
+								0.05859375,
+								0.853515625,
+								0.201171875,
+								0.939453125,
+								0.4990234375,
+								0.939453125,
+								0.53515625,
+								0.814453125,
+								0.810546875,
+								0.4990234375,
+								0.939453125,
+								0.4609375,
+								0.939453125,
+								0.1640625,
+								0.82421875,
+								0.05859375,
+								0.4990234375,
+								0.05859375,
+								0.458984375,
+								0.126953125,
+								0.2080078125
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 190,
+						"height": 190,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 1736377,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 229193763109853,
+				"name": "Default",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 0
+			}
+		],
+		"subfolders": []
+	}
+}

@@ -1,0 +1,47 @@
+{
+	"name": "ImageCard",
+	"plugin-id": "Sprite",
+	"sid": 362210210279665,
+	"instanceVariables": [
+		{
+			"name": "isMatched",
+			"type": "boolean",
+			"desc": "",
+			"show": true,
+			"sid": 953692590550308
+		},
+		{
+			"name": "pairID",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 365551991285045
+		},
+		{
+			"name": "isOccupied",
+			"type": "boolean",
+			"desc": "",
+			"show": true,
+			"sid": 487780199502090
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Pin",
+			"name": "Pin",
+			"sid": 739538422513017
+		},
+		{
+			"behaviorId": "Sin",
+			"name": "Sine2",
+			"sid": 775889942185521
+		}
+	],
+	"effectTypes": [],
+	"members": [
+		"Ellipse",
+		"goatS2",
+		"image3",
+		"image2"
+	]
+}

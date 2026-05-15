@@ -1,0 +1,12 @@
+{
+	"name": "SpeechRecognition",
+	"plugin-id": "SpeechRecognition",
+	"sid": 132484455559556,
+	"singleglobal-inst": {
+		"type": "SpeechRecognition",
+		"properties": {},
+		"uid": 80,
+		"sid": 231184916989494,
+		"tags": ""
+	}
+}

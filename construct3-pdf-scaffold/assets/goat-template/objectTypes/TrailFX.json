@@ -1,0 +1,31 @@
+{
+	"name": "TrailFX",
+	"plugin-id": "Particles",
+	"sid": 904927684886796,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "lineUID",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 778956756445090
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"image": {
+		"width": 132,
+		"height": 132,
+		"originX": 0.5,
+		"originY": 0.5,
+		"originalSource": "",
+		"exportFormat": "lossless",
+		"exportQuality": 0.8,
+		"fileType": "image/png",
+		"imageSpriteId": 3956892,
+		"useCollisionPoly": true,
+		"tag": ""
+	}
+}

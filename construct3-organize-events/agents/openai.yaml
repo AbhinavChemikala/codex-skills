@@ -1,0 +1,4 @@
+interface:
+  display_name: "Construct 3 Organize Events"
+  short_description: "Group and document C3 event sheets"
+  default_prompt: "Use -organize-events to neatly group and document this Construct 3 project's event sheets."

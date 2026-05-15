@@ -1,0 +1,626 @@
+{
+	"projectFormatVersion": 1,
+	"savedWithRelease": 47604,
+	"name": "G-The Giggly Goat's Green Garden",
+	"runtime": "c3",
+	"useWorker": "auto",
+	"bundleAddons": false,
+	"usedAddons": [
+		{
+			"type": "plugin",
+			"id": "Audio",
+			"name": "Audio",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Browser",
+			"name": "Browser",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Json",
+			"name": "JSON",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Keyboard",
+			"name": "Keyboard",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Mouse",
+			"name": "Mouse",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "NinePatch",
+			"name": "9-patch",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Particles",
+			"name": "Particles",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "SpeechRecognition",
+			"name": "Speech recognition",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Sprite",
+			"name": "Sprite",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Text",
+			"name": "Text",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Touch",
+			"name": "Touch",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "video",
+			"name": "Video",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "DragnDrop",
+			"name": "Drag & Drop",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "Fade",
+			"name": "Fade",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "Pin",
+			"name": "Pin",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "Rotate",
+			"name": "Rotate",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "Sin",
+			"name": "Sine",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "Tween",
+			"name": "Tween",
+			"author": "Scirra",
+			"bundled": false
+		}
+	],
+	"uniqueId": "2us8860z5th",
+	"objectTypes": {
+		"items": [
+			"Touch",
+			"Browser",
+			"SpeechRecognition",
+			"G",
+			"Checkpoint",
+			"TouchDot",
+			"Rectangle7",
+			"matchingTexts",
+			"Audio",
+			"Sprite",
+			"GMain",
+			"next",
+			"star2",
+			"starsHolder",
+			"JSON",
+			"progress",
+			"panel",
+			"ConnectorLine",
+			"TrailFX",
+			"Video",
+			"Leaves_Fake",
+			"basketFront",
+			"TouchBirdTrigger",
+			"Pop",
+			"Pop2",
+			"startbtn",
+			"progressText",
+			"Retry",
+			"tapToRecord",
+			"panels6",
+			"brownPanel",
+			"Loader",
+			"GrapeGhost",
+			"HandSprite",
+			"image",
+			"Mouse",
+			"Keyboard",
+			"ButterflyGhost"
+		],
+		"subfolders": [
+			{
+				"items": [
+					"Leaves_1",
+					"FloatingG",
+					"BigLetterG",
+					"ArrowPrompt",
+					"fade",
+					"Vector",
+					"indumathidialogue1",
+					"textBox",
+					"activity1",
+					"fade2"
+				],
+				"subfolders": [],
+				"name": "L_Scene1"
+			},
+			{
+				"items": [
+					"Net",
+					"Butterfly",
+					"NetZone",
+					"bheemdialogue",
+					"indudialogue3",
+					"goatS2",
+					"Rectangle4"
+				],
+				"subfolders": [],
+				"name": "L_Scene2"
+			},
+			{
+				"items": [
+					"baskey",
+					"Ellipse",
+					"GrapeDropZpne",
+					"grapes",
+					"grapesholder",
+					"MicButton",
+					"PlayButton"
+				],
+				"subfolders": [],
+				"name": "L_Scene3"
+			},
+			{
+				"items": [
+					"feather"
+				],
+				"subfolders": [],
+				"name": "L_Scene4"
+			},
+			{
+				"items": [
+					"image2",
+					"image3",
+					"Rectangle5",
+					"gugu"
+				],
+				"subfolders": [],
+				"name": "L_Scene5"
+			},
+			{
+				"items": [],
+				"subfolders": [],
+				"name": "FinalAssets"
+			}
+		]
+	},
+	"functionsName": "Functions",
+	"autosaveData": null,
+	"containers": [],
+	"families": {
+		"items": [
+			"ColorButtons",
+			"ImageCard"
+		],
+		"subfolders": []
+	},
+	"layouts": {
+		"items": [
+			"MainLayout",
+			"L_Scene1",
+			"L_Scene2",
+			"L_Scene3",
+			"L_Scene4",
+			"L_Scene5",
+			"L_Scene6"
+		],
+		"subfolders": []
+	},
+	"eventSheets": {
+		"items": [
+			"ES_Scene1",
+			"ES_Scene2",
+			"ES_Scene3",
+			"ES_Scene4",
+			"ES_Scene5",
+			"ES_Scene6",
+			"GlobalSheet",
+			"Loader"
+		],
+		"subfolders": []
+	},
+	"rootFileFolders": {
+		"script": {
+			"items": [
+				{
+					"name": "guideHand.js",
+					"type": "application/javascript",
+					"sid": 657056479512408,
+					"script-info": {
+						"purpose": "main"
+					}
+				}
+			],
+			"subfolders": []
+		},
+		"sound": {
+			"items": [
+				{
+					"name": "Pop! Letter G! indumathi.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 277847257136524,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "goat sound mehe.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 213254966277817,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "goat sound op2 in bush.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 850894022508898,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "chutki children tap on the leaves.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 540753709164577,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "GREEN GRAPES.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 840561004524978,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "diloge G.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 199341774255375,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "chim sfx.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 708065624517924,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "Chutki - Green.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 424766165550729,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "g.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 204872921712319,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "Grapes.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 112303823223634,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "Garden.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 284878133785351,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "green.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 531479084721806,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "goat.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 524283516562407,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "star.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 923672305792945,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "wrong choice sfx.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 141036763152162,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "Correct!.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 115260472454948,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "You got one more star!.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 356751333540916,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "You got a star!.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 888614863863144,
+					"file-info": {
+						"purpose": "none"
+					}
+				}
+			],
+			"subfolders": []
+		},
+		"music": {
+			"items": [
+				{
+					"name": "bright garden music.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 212156275218988,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "gate open 1.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 862220148065467,
+					"file-info": {
+						"purpose": "none"
+					}
+				}
+			],
+			"subfolders": []
+		},
+		"video": {
+			"items": [
+				{
+					"name": "G_Sfx_compressed.mp4",
+					"type": "video/mp4",
+					"sid": 760522307081011,
+					"file-info": {
+						"purpose": "none"
+					}
+				}
+			],
+			"subfolders": []
+		},
+		"font": {
+			"items": [],
+			"subfolders": []
+		},
+		"icon": {
+			"items": [
+				{
+					"name": "loading-logo.png",
+					"type": "image/png",
+					"sid": 358581347174956,
+					"icon-info": {
+						"purpose": "loading-logo"
+					}
+				},
+				{
+					"name": "icon-512.png",
+					"type": "image/png",
+					"sid": 404411701581149,
+					"icon-info": {
+						"purpose": "app-icon"
+					}
+				},
+				{
+					"name": "icon-16.png",
+					"type": "image/png",
+					"sid": 565767977305261,
+					"icon-info": {
+						"purpose": "app-icon"
+					}
+				},
+				{
+					"name": "icon-32.png",
+					"type": "image/png",
+					"sid": 397210466822827,
+					"icon-info": {
+						"purpose": "app-icon"
+					}
+				},
+				{
+					"name": "icon-64.png",
+					"type": "image/png",
+					"sid": 456425727073335,
+					"icon-info": {
+						"purpose": "app-icon"
+					}
+				},
+				{
+					"name": "icon-128.png",
+					"type": "image/png",
+					"sid": 298008094437443,
+					"icon-info": {
+						"purpose": "app-icon"
+					}
+				},
+				{
+					"name": "icon-256.png",
+					"type": "image/png",
+					"sid": 843961206780280,
+					"icon-info": {
+						"purpose": "app-icon"
+					}
+				}
+			],
+			"subfolders": []
+		},
+		"general": {
+			"items": [],
+			"subfolders": []
+		}
+	},
+	"timelines": {
+		"items": [
+			"Timeline 1"
+		],
+		"subfolders": [
+			{
+				"items": [],
+				"subfolders": []
+			}
+		]
+	},
+	"flowcharts": {
+		"items": [
+			"Flowchart 1"
+		],
+		"subfolders": []
+	},
+	"models3d": {
+		"items": [],
+		"subfolders": []
+	},
+	"properties": {
+		"description": "",
+		"version": "1.0.0.0",
+		"autoIncrementVersion": false,
+		"author": "",
+		"authorEmail": "",
+		"authorWebsite": "",
+		"appId": "",
+		"pixelRounding": false,
+		"zAxisScale": "regular",
+		"fov": 0.7853981633974483,
+		"useLoaderLayout": false,
+		"fullscreenMode": "letterbox-scale",
+		"fullscreenQuality": "high",
+		"viewportFit": "auto",
+		"backgroundColor": [
+			0,
+			0,
+			0,
+			0
+		],
+		"splashColor": [
+			1,
+			1,
+			1,
+			0
+		],
+		"useThemeColor": false,
+		"themeColor": [
+			1,
+			1,
+			1,
+			0
+		],
+		"orientations": "landscape",
+		"webgpu": "auto",
+		"multitexturing": "auto",
+		"gpuPreference": "high-performance",
+		"framerateMode": "vsync",
+		"fixedFramerate": 30,
+		"sampling": "trilinear",
+		"downscaling": "medium",
+		"renderingMode": "auto",
+		"anisotropicFiltering": "auto",
+		"zNear": 1,
+		"zFar": 10000,
+		"maxSpriteSheetSize": 2048,
+		"loaderStyle": "none",
+		"preloadSounds": true,
+		"uidAllocationMode": "increment",
+		"cordovaiOSScheme": "app",
+		"cordovaAndroidScheme": "https",
+		"exportFileStructure": "folders",
+		"scriptsType": "module"
+	},
+	"viewportWidth": 1280,
+	"viewportHeight": 720,
+	"firstLayout": "MainLayout"
+}

@@ -1,0 +1,2080 @@
+{
+	"name": "ES_Scene3",
+	"events": [
+		{
+			"eventType": "variable",
+			"name": "grapesPlaced",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 197241797076597
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "GlobalSheet"
+		},
+		{
+			"eventType": "variable",
+			"name": "currentDragID",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 541283822083272
+		},
+		{
+			"eventType": "variable",
+			"name": "totalGrapes",
+			"type": "number",
+			"initialValue": "6",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 161695477206985
+		},
+		{
+			"eventType": "variable",
+			"name": "isRecording",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 744181616272374
+		},
+		{
+			"eventType": "variable",
+			"name": "hasRecording",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 634634406766292
+		},
+		{
+			"eventType": "variable",
+			"name": "isPlayingRecordedAudio",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 750722645410783
+		},
+		{
+			"eventType": "variable",
+			"name": "hasPlayedOnce",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 343794004064400
+		},
+		{
+			"eventType": "variable",
+			"name": "recognizedText",
+			"type": "string",
+			"initialValue": "",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 976709323707474
+		},
+		{
+			"eventType": "variable",
+			"name": "scene3State",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 811557768141740
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Setup",
+			"description": "Scene 3 startup state, layer activation, and per-frame recording state.",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 253965083793027
+						}
+					],
+					"actions": [],
+					"sid": 773284202081657,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "for-each",
+									"objectClass": "System",
+									"sid": 227478198826361,
+									"parameters": {
+										"object": "grapes"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "grapes",
+									"sid": 190412643610354,
+									"parameters": {
+										"instance-variable": "OrgX",
+										"value": "grapes.X"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "grapes",
+									"sid": 822751275228283,
+									"parameters": {
+										"instance-variable": "OrgY",
+										"value": "grapes.Y"
+									}
+								},
+								{
+									"id": "pin-to-object-properties",
+									"objectClass": "grapes",
+									"sid": 984528675640491,
+									"behaviorType": "Pin",
+									"parameters": {
+										"pin-to": "basketFront",
+										"x": true,
+										"y": true,
+										"angle": false,
+										"width-type": "no",
+										"height-type": "no",
+										"z": false
+									}
+								}
+							],
+							"sid": 567733127907824
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "pick-by-comparison",
+									"objectClass": "System",
+									"sid": 660990593538392,
+									"parameters": {
+										"object": "baskey",
+										"expression": "baskey.AnimationFrame",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "pin-to-object-properties",
+									"objectClass": "baskey",
+									"sid": 682056777634880,
+									"behaviorType": "Pin",
+									"parameters": {
+										"pin-to": "basketFront",
+										"x": true,
+										"y": true,
+										"angle": false,
+										"width-type": "no",
+										"height-type": "no",
+										"z": false
+									}
+								}
+							],
+							"sid": 773813927016095
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "for-each",
+									"objectClass": "System",
+									"sid": 255525898217957,
+									"parameters": {
+										"object": "GrapeDropZpne"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "pin-to-object-properties",
+									"objectClass": "GrapeDropZpne",
+									"sid": 434026122106577,
+									"behaviorType": "Pin",
+									"parameters": {
+										"pin-to": "panel",
+										"x": true,
+										"y": true,
+										"angle": false,
+										"width-type": "no",
+										"height-type": "no",
+										"z": false
+									}
+								}
+							],
+							"sid": 194603755734896
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [],
+							"sid": 660452375581700
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "pin-to-object-properties",
+									"objectClass": "grapesholder",
+									"sid": 770635825837846,
+									"behaviorType": "Pin",
+									"parameters": {
+										"pin-to": "panel",
+										"x": true,
+										"y": true,
+										"angle": false,
+										"width-type": "no",
+										"height-type": "no",
+										"z": false
+									}
+								}
+							],
+							"sid": 366231771853315
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 423371632693262,
+									"parameters": {
+										"variable": "scene3State",
+										"value": "0"
+									}
+								}
+							],
+							"sid": 763754127900254
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "pick-last-created",
+									"objectClass": "System",
+									"sid": 258641235464645,
+									"parameters": {
+										"object": "GrapeGhost"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-opacity",
+									"objectClass": "GrapeGhost",
+									"sid": 302700838399527,
+									"parameters": {
+										"opacity": "0"
+									}
+								}
+							],
+							"sid": 615429102144884
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 947081518171028,
+							"parameters": {
+								"variable": "scene3State",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 192471669137851
+						}
+					],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "bheemdialogue",
+							"sid": 743537804715862
+						},
+						{
+							"id": "destroy",
+							"objectClass": "indumathidialogue1",
+							"sid": 710377744688603
+						},
+						{
+							"id": "set-layer-visible",
+							"objectClass": "System",
+							"sid": 309940509914599,
+							"parameters": {
+								"layer": "\"S3_Mic\"",
+								"visibility": "visible"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 983717680888699,
+							"parameters": {
+								"variable": "scene3State",
+								"value": "2"
+							}
+						},
+						{
+							"id": "log",
+							"objectClass": "Browser",
+							"sid": 545790105418940,
+							"parameters": {
+								"type": "log",
+								"message": "\"Scene1\""
+							}
+						}
+					],
+					"sid": 744726764552093
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 775081384662436
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 133478081775176,
+							"parameters": {
+								"variable": "isRecording"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 600150646419483,
+							"parameters": {
+								"variable": "scene3State",
+								"comparison": 0,
+								"value": "2"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 546121056016231,
+							"parameters": {
+								"variable": "recognizedText",
+								"value": "Browser.ExecJS(\"window.lastSpeech || ''\")"
+							}
+						},
+						{
+							"id": "log",
+							"objectClass": "Browser",
+							"sid": 318682321836333,
+							"parameters": {
+								"type": "log",
+								"message": "recognizedText"
+							}
+						}
+					],
+					"sid": 307506140680463,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 848735288160291,
+									"parameters": {
+										"first-value": "find(lowercase(recognizedText), \"goat\")",
+										"comparison": 5,
+										"second-value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "log",
+									"objectClass": "Browser",
+									"sid": 265530928916013,
+									"parameters": {
+										"type": "log",
+										"message": "\"FoundGoat\""
+									}
+								}
+							],
+							"sid": 532652394226793
+						}
+					]
+				}
+			]
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Recording Controls",
+			"description": "Microphone touch handling, recording playback state, and panel activation.",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-touched-object",
+							"objectClass": "Touch",
+							"sid": 958851710922362,
+							"parameters": {
+								"object": "MicButton",
+								"type": "start"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 605922942488092,
+							"parameters": {
+								"variable": "scene3State",
+								"comparison": 0,
+								"value": "2"
+							}
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 936043146730953,
+							"parameters": {
+								"variable": "isPlayingRecordedAudio"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [],
+					"sid": 109227902720409,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 251463037943055,
+									"parameters": {
+										"variable": "isRecording"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 666423442179212,
+									"parameters": {
+										"variable": "isRecording",
+										"value": "true"
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "MicButton",
+									"sid": 367742726128973,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "size",
+										"end-x": "778.950465",
+										"end-y": "778.950465",
+										"time": ".2",
+										"ease": "easeoutback",
+										"destroy-on-complete": "no",
+										"loop": "yes",
+										"ping-pong": "yes",
+										"repeat-count": "-1"
+									}
+								},
+								{
+									"id": "set-opacity",
+									"objectClass": "PlayButton",
+									"sid": 928617570000315,
+									"parameters": {
+										"opacity": "50"
+									}
+								}
+							],
+							"sid": 484189013241201,
+							"children": [
+								{
+									"eventType": "script",
+									"language": "javascript",
+									"script": [
+										"// --- Media Recorder (save audio) ---",
+										"",
+										"// Stop any active playback before recording",
+										"if (window.currentAudio) {",
+										"    window.currentAudio.pause();",
+										"    window.currentAudio = null;",
+										"    window.isAudioPlaying = false;",
+										"    console.log(\"Playback stopped for new recording\");",
+										"}",
+										"navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {",
+										"    window.audioChunks = [];",
+										"",
+										"    const mimeType = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')",
+										"        ? 'audio/webm;codecs=opus'",
+										"        : 'audio/webm';",
+										"",
+										"    window.mediaRecorder = new MediaRecorder(stream, { mimeType });",
+										"",
+										"    window.mediaRecorder.ondataavailable = e => audioChunks.push(e.data);",
+										"",
+										"    window.mediaRecorder.onstop = () => {",
+										"        const blob = new Blob(audioChunks, { type: 'audio/webm' });",
+										"        window.audioURL = URL.createObjectURL(blob);",
+										"        console.log(\"Recording saved:\", window.audioURL);",
+										"    };",
+										"",
+										"    window.mediaRecorder.start();",
+										"    console.log(\"MediaRecorder started\");",
+										"",
+										"    // --- Speech Recognition (continuous, restarts on silence) ---",
+										"    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;",
+										"    window.recognition = new SpeechRecognition();",
+										"    window.recognition.lang = 'en-US';",
+										"    window.recognition.interimResults = true;   // get partial results too",
+										"    window.recognition.continuous = false;       // let it end naturally, we restart it",
+										"",
+										"    window.lastSpeech = \"\";",
+										"    window._recognitionActive = false;",
+										"    window._recognitionStopped = false;         // flag to stop restarting on manual stop",
+										"",
+										"    window.recognition.onresult = function(event) {",
+										"        let transcript = \"\";",
+										"        for (let i = 0; i < event.results.length; i++) {",
+										"            transcript += event.results[i][0].transcript;",
+										"        }",
+										"        window.lastSpeech = transcript.toLowerCase();",
+										"        console.log(\"Speech:\", window.lastSpeech);  // logs every result including partials",
+										"    };",
+										"",
+										"    window.recognition.onend = function() {",
+										"        window._recognitionActive = false;",
+										"        // Keep restarting unless manually stopped",
+										"        if (!window._recognitionStopped) {",
+										"            console.log(\"Recognition ended — restarting...\");",
+										"            try {",
+										"                window.recognition.start();",
+										"                window._recognitionActive = true;",
+										"            } catch(e) {",
+										"                console.warn(\"Restart failed:\", e);",
+										"            }",
+										"        } else {",
+										"            console.log(\"Recognition fully stopped.\");",
+										"        }",
+										"    };",
+										"",
+										"    window.recognition.onerror = function(e) {",
+										"        console.warn(\"Recognition error:\", e.error);",
+										"        // Restart on recoverable errors",
+										"        if (!window._recognitionStopped && e.error !== 'not-allowed') {",
+										"            setTimeout(() => {",
+										"                if (!window._recognitionActive) {",
+										"                    window.recognition.start();",
+										"                    window._recognitionActive = true;",
+										"                }",
+										"            }, 300);",
+										"        }",
+										"    };",
+										"",
+										"    window.recognition.start();",
+										"    window._recognitionActive = true;",
+										"    console.log(\"Recognition started\");",
+										"});"
+									]
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 430049063119665
+								}
+							],
+							"actions": [
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 625093317531625,
+									"parameters": {
+										"variable": "isRecording",
+										"value": "false"
+									}
+								},
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 279804569778693,
+									"parameters": {
+										"variable": "hasRecording",
+										"value": "true"
+									}
+								},
+								{
+									"id": "stop-all-tweens",
+									"objectClass": "MicButton",
+									"sid": 910821076858857,
+									"behaviorType": "Tween"
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "MicButton",
+									"sid": 428320935930475,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "size",
+										"end-x": "714.308949",
+										"end-y": "714.308949",
+										"time": ".2",
+										"ease": "easeinoutsine",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "set-opacity",
+									"objectClass": "PlayButton",
+									"sid": 347293319819528,
+									"parameters": {
+										"opacity": "100"
+									}
+								},
+								{
+									"id": "set-opacity",
+									"objectClass": "next",
+									"sid": 716844490112138,
+									"parameters": {
+										"opacity": "50"
+									}
+								}
+							],
+							"sid": 188339472400407,
+							"children": [
+								{
+									"eventType": "script",
+									"language": "javascript",
+									"script": [
+										"// Stop recognition first (set flag so onend doesn't restart)",
+										"window._recognitionStopped = true;",
+										"if (window.recognition) {",
+										"    window.recognition.stop();",
+										"}",
+										"",
+										"// Stop media recorder",
+										"if (window.mediaRecorder && window.mediaRecorder.state === \"recording\") {",
+										"    window.mediaRecorder.stop();",
+										"    console.log(\"Recording stopped\");",
+										"}"
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-touched-object",
+							"objectClass": "Touch",
+							"sid": 618144430321622,
+							"parameters": {
+								"object": "PlayButton",
+								"type": "start"
+							}
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 747463781453941,
+							"parameters": {
+								"variable": "hasRecording"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 943272010603995,
+							"parameters": {
+								"variable": "scene3State",
+								"comparison": 0,
+								"value": "2"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 442440596453676,
+							"parameters": {
+								"first-value": "Browser.ExecJS(\"window.isAudioPlaying ? 1 : 0\")",
+								"comparison": 0,
+								"second-value": "0"
+							}
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 743925103355700,
+							"parameters": {
+								"variable": "isRecording"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [],
+					"sid": 209461368403532,
+					"children": [
+						{
+							"eventType": "script",
+							"language": "javascript",
+							"script": [
+								"if (window.audioURL && !window.isAudioPlaying) {",
+								"    const audio = new Audio(window.audioURL);",
+								"    window.currentAudio = audio;",
+								"    window.isAudioPlaying = true;",
+								"",
+								"    audio.onloadedmetadata = function() {",
+								"        window.audioDuration = audio.duration;",
+								"        console.log(\"Duration:\", window.audioDuration);",
+								"        audio.play();",
+								"        console.log(\"Recording played\");",
+								"        runtime.globalVars.isPlayingRecordedAudio = true;",
+								"    };",
+								"",
+								"    audio.onended = function() {",
+								"        window.isAudioPlaying = false;",
+								"        window.currentAudio = null;",
+								"        console.log(\"Playback finished\");",
+								"        runtime.globalVars.isPlayingRecordedAudio = false;",
+								"    };",
+								"}"
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 419055280508622,
+									"parameters": {
+										"seconds": ".1",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "PlayButton",
+									"sid": 939953769035352,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "scale",
+										"end-x": "0.8",
+										"end-y": "0.8",
+										"time": ".2",
+										"ease": "easeoutback",
+										"destroy-on-complete": "no",
+										"loop": "yes",
+										"ping-pong": "yes",
+										"repeat-count": "-1"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 121109851873009,
+									"parameters": {
+										"seconds": "Browser.ExecJS(\"window.audioDuration\")",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "PlayButton",
+									"sid": 226945060789576,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "scale",
+										"end-x": "0.666667",
+										"end-y": "0.666667",
+										"time": ".2",
+										"ease": "easeinoutsine",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "0"
+									}
+								},
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 581951411432492,
+									"parameters": {
+										"variable": "hasPlayedOnce",
+										"value": "true"
+									}
+								},
+								{
+									"id": "set-opacity",
+									"objectClass": "next",
+									"sid": 863739779387814,
+									"parameters": {
+										"opacity": "100"
+									}
+								}
+							],
+							"sid": 812436255672520
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-touched-object",
+							"objectClass": "Touch",
+							"sid": 640445461380788,
+							"parameters": {
+								"object": "next",
+								"type": "start"
+							}
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 358323302419850,
+							"parameters": {
+								"variable": "hasPlayedOnce"
+							}
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 338523612936586,
+							"parameters": {
+								"variable": "isRecording"
+							},
+							"isInverted": true
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 433397968775456,
+							"parameters": {
+								"variable": "scene3State",
+								"comparison": 0,
+								"value": "2"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 747039097863694,
+							"parameters": {
+								"first-value": "Browser.ExecJS(\"window.isAudioPlaying ? 1 : 0\")",
+								"comparison": 0,
+								"second-value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 290952127587216,
+							"parameters": {
+								"variable": "scene3State",
+								"value": "3"
+							}
+						},
+						{
+							"id": "set-layer-visible",
+							"objectClass": "System",
+							"sid": 959881202918056,
+							"parameters": {
+								"layer": "\"S3_Mic\"",
+								"visibility": "invisible"
+							}
+						}
+					],
+					"sid": 778758822644303
+				}
+			]
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Grapes Activity",
+			"description": "Grape reveal, drag/drop handling, and reset behavior.",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 166521059170848,
+							"parameters": {
+								"variable": "scene3State",
+								"comparison": 0,
+								"value": "4"
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 805014266928626
+						}
+					],
+					"actions": [
+						{
+							"id": "set-position",
+							"objectClass": "panel",
+							"sid": 940594358300016,
+							"parameters": {
+								"x": "-422",
+								"y": "345.333333"
+							}
+						},
+						{
+							"id": "set-layer-visible",
+							"objectClass": "System",
+							"sid": 993947910091617,
+							"parameters": {
+								"layer": "\"S3_Grapes\"",
+								"visibility": "visible"
+							}
+						},
+						{
+							"id": "set-layer-visible",
+							"objectClass": "System",
+							"sid": 768288695739655,
+							"parameters": {
+								"layer": "\"S3_GrapesTut\"",
+								"visibility": "visible"
+							}
+						},
+						{
+							"id": "tween-two-properties",
+							"objectClass": "panel",
+							"sid": 467806209614770,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "position",
+								"end-x": "328.666667",
+								"end-y": "345.333333",
+								"time": "1",
+								"ease": "easeoutback",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						}
+					],
+					"sid": 935370706470688,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "pick-by-comparison",
+									"objectClass": "System",
+									"sid": 218568234855895,
+									"parameters": {
+										"object": "basketFront",
+										"expression": "basketFront.AnimationFrame",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-position",
+									"objectClass": "basketFront",
+									"sid": 861592340894027,
+									"parameters": {
+										"x": "1641.333333",
+										"y": "325.333333"
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "basketFront",
+									"sid": 454449660640613,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "position",
+										"end-x": "1008",
+										"end-y": "325.333333",
+										"time": "1",
+										"ease": "easeoutback",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "move-to-top",
+									"objectClass": "basketFront",
+									"sid": 254807027299632
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 942100852451482,
+									"parameters": {
+										"seconds": "1.0",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 759784376248387,
+									"parameters": {
+										"variable": "scene3State",
+										"value": "5"
+									}
+								},
+								{
+									"id": "set-layer-interactive",
+									"objectClass": "System",
+									"sid": 432511769851142,
+									"parameters": {
+										"layer": "\"S3_Grapes\"",
+										"interactive": true
+									}
+								}
+							],
+							"sid": 394141387080616,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "for-each",
+											"objectClass": "System",
+											"sid": 724638450364916,
+											"parameters": {
+												"object": "grapes"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "unpin",
+											"objectClass": "grapes",
+											"sid": 892266411847487,
+											"behaviorType": "Pin"
+										}
+									],
+									"sid": 219558412787623
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "pick-last-created",
+											"objectClass": "System",
+											"sid": 958751701328895,
+											"parameters": {
+												"object": "GrapeGhost"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-opacity",
+											"objectClass": "GrapeGhost",
+											"sid": 976920991887937,
+											"parameters": {
+												"opacity": "50"
+											}
+										},
+										{
+											"id": "tween-two-properties",
+											"objectClass": "GrapeGhost",
+											"sid": 152708353295161,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "position",
+												"end-x": "438.666667",
+												"end-y": "287.333333",
+												"time": "2.5",
+												"ease": "easeinoutsine",
+												"destroy-on-complete": "no",
+												"loop": "yes",
+												"ping-pong": "no",
+												"repeat-count": "-1"
+											}
+										}
+									],
+									"sid": 507499742538409
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "pick-by-comparison",
+											"objectClass": "System",
+											"sid": 370099186294994,
+											"parameters": {
+												"object": "ArrowPrompt",
+												"expression": "ArrowPrompt.id",
+												"comparison": 0,
+												"value": "33"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-opacity",
+											"objectClass": "ArrowPrompt",
+											"sid": 170713917179000,
+											"parameters": {
+												"opacity": "100"
+											}
+										}
+									],
+									"sid": 957224454921256
+								}
+							]
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-drop",
+							"objectClass": "grapes",
+							"sid": 515939795278862,
+							"behaviorType": "DragDrop"
+						},
+						{
+							"id": "is-any-playing",
+							"objectClass": "grapes",
+							"sid": 786288538095281,
+							"behaviorType": "Tween",
+							"isInverted": true
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 177463456009581,
+							"parameters": {
+								"variable": "scene3State",
+								"comparison": 0,
+								"value": "5"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 940299811155775,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "grapes",
+									"sid": 292451777354725,
+									"parameters": {
+										"object": "GrapeDropZpne"
+									}
+								},
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "GrapeDropZpne",
+									"sid": 680197920574571,
+									"parameters": {
+										"instance-variable": "isUsed"
+									},
+									"isInverted": true
+								},
+								{
+									"id": "pick-nearestfurthest",
+									"objectClass": "GrapeDropZpne",
+									"sid": 847158071927399,
+									"parameters": {
+										"which": "nearest",
+										"x": "grapes.X",
+										"y": "grapes.Y",
+										"pick-all-tied": false
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-enabled",
+									"objectClass": "grapes",
+									"sid": 780009521407113,
+									"behaviorType": "DragDrop",
+									"parameters": {
+										"state": "disabled"
+									}
+								},
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 804090354136607,
+									"parameters": {
+										"variable": "grapesPlaced",
+										"value": "1"
+									}
+								},
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "GrapeDropZpne",
+									"sid": 223565388836720,
+									"parameters": {
+										"instance-variable": "isUsed",
+										"value": "true"
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "grapes",
+									"sid": 174845098594830,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "position",
+										"end-x": "GrapeDropZpne.X",
+										"end-y": "GrapeDropZpne.Y",
+										"time": ".1",
+										"ease": "easeinoutsine",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 692069424755576,
+									"parameters": {
+										"seconds": ".1",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "grapes",
+									"sid": 433873563691939,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "size",
+										"end-x": "133.333333",
+										"end-y": "133.333333",
+										"time": ".1",
+										"ease": "easeoutback",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 758385808968482,
+									"parameters": {
+										"seconds": ".1",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "grapes",
+									"sid": 293710241605396,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "size",
+										"end-x": "117.418667",
+										"end-y": "117.418667",
+										"time": ".1",
+										"ease": "noease",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 993806100381823,
+									"parameters": {
+										"seconds": ".1",
+										"use-timescale": true
+									}
+								}
+							],
+							"sid": 768365549586309,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 593495086989746,
+											"parameters": {
+												"variable": "grapesPlaced",
+												"comparison": 0,
+												"value": "totalGrapes"
+											}
+										}
+									],
+									"actions": [
+										{
+											"callFunction": "GrapesGlow",
+											"sid": 162349496097540
+										},
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 409971803088747,
+											"parameters": {
+												"audio-file": {
+													"path": "chim sfx"
+												},
+												"loop": "not-looping",
+												"volume": "0",
+												"stereo-pan": "0",
+												"tag-optional": "\"\""
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 823850298484158,
+											"parameters": {
+												"audio-file": {
+													"path": "GREEN GRAPES"
+												},
+												"loop": "not-looping",
+												"volume": "0",
+												"stereo-pan": "0",
+												"tag-optional": "\"GG\""
+											}
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 253544554737782,
+											"parameters": {
+												"seconds": "Audio.Duration(\"GG\") + 0.5",
+												"use-timescale": true
+											}
+										},
+										{
+											"callFunction": "IncrementStars",
+											"sid": 877702751720018
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 792654243680801,
+											"parameters": {
+												"seconds": "2",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "set-layer-visible",
+											"objectClass": "System",
+											"sid": 796981108614699,
+											"parameters": {
+												"layer": "\"S3_Grapes\"",
+												"visibility": "invisible"
+											}
+										},
+										{
+											"id": "set-layer-visible",
+											"objectClass": "System",
+											"sid": 775105259431508,
+											"parameters": {
+												"layer": "\"S3_GrapesTut\"",
+												"visibility": "invisible"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 384259333550320,
+											"parameters": {
+												"variable": "scene3State",
+												"value": "6"
+											}
+										}
+									],
+									"sid": 376506891067197
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 444221430776397
+								}
+							],
+							"actions": [
+								{
+									"id": "tween-two-properties",
+									"objectClass": "grapes",
+									"sid": 882529685218739,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "position",
+										"end-x": "grapes.OrgX",
+										"end-y": "grapes.OrgY",
+										"time": ".2",
+										"ease": "default",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 451736664531332,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "pick-by-comparison",
+											"objectClass": "System",
+											"sid": 509469861221979,
+											"parameters": {
+												"object": "basketFront",
+												"expression": "basketFront.AnimationFrame",
+												"comparison": 0,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "move-to-object",
+											"objectClass": "grapes",
+											"sid": 519242320870683,
+											"parameters": {
+												"where": "behind",
+												"object": "basketFront"
+											}
+										}
+									],
+									"sid": 273673846129309
+								}
+							]
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-drag-start",
+							"objectClass": "grapes",
+							"sid": 219592444511257,
+							"behaviorType": "DragDrop"
+						}
+					],
+					"actions": [
+						{
+							"id": "move-to-top",
+							"objectClass": "grapes",
+							"sid": 659904160947170
+						},
+						{
+							"id": "destroy",
+							"objectClass": "ArrowPrompt",
+							"sid": 542495574711816,
+							"disabled": true
+						}
+					],
+					"sid": 519513990872049,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "pick-by-evaluate",
+									"objectClass": "System",
+									"sid": 681548387641380,
+									"parameters": {
+										"object": "ArrowPrompt",
+										"expression": "ArrowPrompt.LayerName = \"S3_GrapesTut\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "ArrowPrompt",
+									"sid": 986602844371717
+								}
+							],
+							"sid": 981612110444134,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "pick-last-created",
+											"objectClass": "System",
+											"sid": 629345450082190,
+											"parameters": {
+												"object": "GrapeGhost"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "destroy",
+											"objectClass": "GrapeGhost",
+											"sid": 621320455279854
+										}
+									],
+									"sid": 919196153367318
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Video And Scene Flow",
+			"description": "Video playback hooks, narration progression, and scene completion.",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-playback-event",
+							"objectClass": "Video",
+							"sid": 199256072835060,
+							"parameters": {
+								"event": "can-play-through"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "play",
+							"objectClass": "Video",
+							"sid": 747985644343200
+						},
+						{
+							"id": "set-layer-visible",
+							"objectClass": "System",
+							"sid": 340707648823819,
+							"parameters": {
+								"layer": "\"UI\"",
+								"visibility": "visible"
+							}
+						}
+					],
+					"sid": 225868020312105,
+					"disabled": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "pick-by-comparison",
+									"objectClass": "System",
+									"sid": 411556922448956,
+									"parameters": {
+										"object": "fade",
+										"expression": "fade.loader",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "tween-one-property",
+									"objectClass": "fade",
+									"sid": 688861927956919,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetOpacity",
+										"end-value": "0",
+										"time": ".5",
+										"ease": "default",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 740355794998729,
+							"disabled": true
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-playing",
+							"objectClass": "Video",
+							"sid": 315373408383664
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 719526314794253,
+							"parameters": {
+								"variable": "currentScene",
+								"comparison": 0,
+								"value": "3"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "log",
+							"objectClass": "Browser",
+							"sid": 382263397558452,
+							"parameters": {
+								"type": "log",
+								"message": "Video.PlaybackTime"
+							}
+						}
+					],
+					"sid": 953037739499631,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 369882623882274,
+									"parameters": {
+										"first-value": "Video.PlaybackTime",
+										"comparison": 5,
+										"second-value": "92.972"
+									}
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 390349795339585
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 970431728871326,
+									"parameters": {
+										"variable": "scene3State",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "pause",
+									"objectClass": "Video",
+									"sid": 936540275687773
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 663969620351725,
+									"disabled": true,
+									"parameters": {
+										"variable": "scene3State",
+										"value": "2"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 245227991924324,
+									"parameters": {
+										"variable": "scene3State",
+										"value": "1"
+									}
+								}
+							],
+							"sid": 189474202932383
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 422191957237841,
+									"parameters": {
+										"first-value": "Video.PlaybackTime",
+										"comparison": 5,
+										"second-value": "106.126"
+									}
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 992176622741851
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 120938529873845,
+									"parameters": {
+										"variable": "scene3State",
+										"comparison": 0,
+										"value": "3"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "pause",
+									"objectClass": "Video",
+									"sid": 718887305142884
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 840132639424203,
+									"parameters": {
+										"variable": "scene3State",
+										"value": "4"
+									}
+								}
+							],
+							"sid": 759328764769848
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 277275785109338,
+									"parameters": {
+										"first-value": "Video.PlaybackTime",
+										"comparison": 5,
+										"second-value": "112.603"
+									}
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 519700190385557
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 897038585967036,
+									"parameters": {
+										"variable": "scene3State",
+										"comparison": 0,
+										"value": "6"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "pause",
+									"objectClass": "Video",
+									"sid": 348464262152937,
+									"disabled": true
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 601295956530531,
+									"disabled": true,
+									"parameters": {
+										"variable": "scene3State",
+										"value": "4"
+									}
+								},
+								{
+									"callFunction": "IncrementScene",
+									"sid": 271212704654502
+								}
+							],
+							"sid": 972754361231354
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 502944767170622,
+							"parameters": {
+								"variable": "scene3State",
+								"comparison": 0,
+								"value": "3"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 271234776192467,
+							"parameters": {
+								"variable": "currentScene",
+								"comparison": 0,
+								"value": "3"
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 661508148243190
+						}
+					],
+					"actions": [
+						{
+							"id": "play",
+							"objectClass": "Video",
+							"sid": 956068058874669
+						},
+						{
+							"id": "log",
+							"objectClass": "Browser",
+							"sid": 720477478823981,
+							"parameters": {
+								"type": "log",
+								"message": "\"Resume\""
+							}
+						}
+					],
+					"sid": 289255593540170
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 643629481160534,
+							"parameters": {
+								"variable": "scene3State",
+								"comparison": 0,
+								"value": "6"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 863404301206255,
+							"parameters": {
+								"variable": "currentScene",
+								"comparison": 0,
+								"value": "3"
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 203510102652151
+						}
+					],
+					"actions": [
+						{
+							"id": "play",
+							"objectClass": "Video",
+							"sid": 707142108767616
+						},
+						{
+							"id": "log",
+							"objectClass": "Browser",
+							"sid": 816979401790812,
+							"parameters": {
+								"type": "log",
+								"message": "\"Resume\""
+							}
+						}
+					],
+					"sid": 442655528851777
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "has-ended",
+							"objectClass": "Video",
+							"sid": 400964928920940
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 263763660520279
+						}
+					],
+					"actions": [
+						{
+							"id": "log",
+							"objectClass": "Browser",
+							"sid": 978473782398578,
+							"parameters": {
+								"type": "log",
+								"message": "\"Ended\""
+							}
+						},
+						{
+							"id": "go-to-nextprevious-layout",
+							"objectClass": "System",
+							"sid": 283209521082924,
+							"disabled": true,
+							"parameters": {
+								"which": "next"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 796437506453031,
+							"disabled": true,
+							"parameters": {
+								"variable": "sceneState",
+								"value": "5"
+							}
+						}
+					],
+					"sid": 649572755080027
+				}
+			]
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Functions",
+			"description": "Reusable Scene 3 helper events.",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"functionName": "GrapesGlow",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [],
+					"sid": 937612320782926,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "for-each",
+									"objectClass": "System",
+									"sid": 210076358560984,
+									"parameters": {
+										"object": "grapes"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "grapes",
+									"sid": 630368901201000,
+									"parameters": {
+										"animation": "\"Glow\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "set-size",
+									"objectClass": "grapes",
+									"sid": 699818032984301,
+									"parameters": {
+										"width": "229.333333",
+										"height": "229.333333"
+									}
+								}
+							],
+							"sid": 442904097521041
+						}
+					]
+				}
+			]
+		}
+	],
+	"sid": 489463621630994
+}

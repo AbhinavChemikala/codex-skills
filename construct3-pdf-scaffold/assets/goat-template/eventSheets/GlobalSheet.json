@@ -1,0 +1,641 @@
+{
+	"name": "GlobalSheet",
+	"events": [
+		{
+			"eventType": "include",
+			"includeSheet": "ES_Scene1"
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "ES_Scene2"
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "ES_Scene3"
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "ES_Scene4"
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "ES_Scene5"
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "ES_Scene6"
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "Loader"
+		},
+		{
+			"eventType": "variable",
+			"name": "currentStars",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 844586987191262
+		},
+		{
+			"eventType": "variable",
+			"name": "totalStars",
+			"type": "number",
+			"initialValue": "5",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 865496378003120
+		},
+		{
+			"eventType": "variable",
+			"name": "currentScene",
+			"type": "number",
+			"initialValue": "1",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 738043864980186
+		},
+		{
+			"eventType": "variable",
+			"name": "checkOnPlayed",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 674898814189968
+		},
+		{
+			"eventType": "variable",
+			"name": "gameOVer",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 791303712436185
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Stars",
+			"description": "Shared star awarding and star feedback animation.",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"functionName": "IncrementStars",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [],
+					"sid": 338429597143193,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 922732708991674,
+									"parameters": {
+										"audio-file": {
+											"path": "star"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"star\""
+									}
+								}
+							],
+							"sid": 525856044459980
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 814805588515761,
+									"parameters": {
+										"variable": "currentStars",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 925560515034456,
+									"parameters": {
+										"seconds": ".4",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 403232823771463,
+									"parameters": {
+										"audio-file": {
+											"path": "You got a star!"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								}
+							],
+							"sid": 313661966200693
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 773306396511240
+								}
+							],
+							"actions": [
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 575220190371182,
+									"parameters": {
+										"seconds": ".4",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 896464612167595,
+									"parameters": {
+										"audio-file": {
+											"path": "You got one more star!"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								}
+							],
+							"sid": 554784265818041
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "pick-by-comparison",
+									"objectClass": "System",
+									"sid": 624983796019597,
+									"parameters": {
+										"object": "star2",
+										"expression": "star2.starNumber",
+										"comparison": 0,
+										"value": "currentStars"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "stop-tweens",
+									"objectClass": "star2",
+									"sid": 347525289207421,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"bob\""
+									}
+								}
+							],
+							"sid": 167640456228321
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 181722268718932,
+									"parameters": {
+										"variable": "currentStars",
+										"value": "1"
+									}
+								},
+								{
+									"id": "log",
+									"objectClass": "Browser",
+									"sid": 739950380661933,
+									"parameters": {
+										"type": "log",
+										"message": "\"Star\""
+									}
+								}
+							],
+							"sid": 379841554215721
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "pick-by-comparison",
+									"objectClass": "System",
+									"sid": 198564455818749,
+									"parameters": {
+										"object": "star2",
+										"expression": "star2.starNumber",
+										"comparison": 0,
+										"value": "currentStars"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-opacity",
+									"objectClass": "star2",
+									"sid": 148006599632603,
+									"parameters": {
+										"opacity": "100"
+									}
+								},
+								{
+									"id": "set-size",
+									"objectClass": "star2",
+									"sid": 149965372890634,
+									"parameters": {
+										"width": "156.666667",
+										"height": "156.666667"
+									}
+								},
+								{
+									"id": "set-size",
+									"objectClass": "star2",
+									"sid": 692264554192674,
+									"disabled": true,
+									"parameters": {
+										"width": "28.853895",
+										"height": " 28.502019"
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "star2",
+									"sid": 462242765203203,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "size",
+										"end-x": "29.296637",
+										"end-y": "28.939361",
+										"time": ".2",
+										"ease": "default",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "progress",
+									"sid": 650041907121960,
+									"parameters": {
+										"frame-number": "currentStars"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 577415003965640,
+									"parameters": {
+										"seconds": ".5",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "star2",
+									"sid": 385701182590813,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"bob\"",
+										"property": "size",
+										"end-x": "31.958539",
+										"end-y": " 31.568801",
+										"time": ".75",
+										"ease": "default",
+										"destroy-on-complete": "no",
+										"loop": "yes",
+										"ping-pong": "yes",
+										"repeat-count": "-1"
+									}
+								}
+							],
+							"sid": 223397085417036
+						}
+					]
+				}
+			]
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Global Startup",
+			"description": "Shared project state initialized at layout start.",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 313524178713319
+						}
+					],
+					"actions": [
+						{
+							"id": "set-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 264428450082459,
+							"parameters": {
+								"variable": "gameOVer",
+								"value": "false"
+							}
+						}
+					],
+					"sid": 621101069959742
+				}
+			]
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Scene Layer Routing",
+			"description": "Shared helpers for scene layer visibility and scene progression.",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"functionName": "SetSceneLayersActive",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [
+						{
+							"name": "Scene",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"sid": 900477627370613
+						}
+					],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [],
+					"sid": 777554134619679,
+					"children": [
+						{
+							"eventType": "script",
+							"language": "javascript",
+							"script": [
+								"const scene = localVars.Scene; // your function parameter",
+								"const totalScenes = 6;",
+								"const layout = runtime.layout;",
+								"",
+								"for (let i = 1; i <= totalScenes; i++) {",
+								"    const layer = layout.getLayer(\"Scene\" + i);",
+								"    if (layer) {",
+								"        layer.isVisible = (i === scene);",
+								"        layer.isInteractive = (i === scene);",
+								"    }",
+								"}"
+							]
+						}
+					]
+				},
+				{
+					"functionName": "IncrementScene",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [],
+					"sid": 118653251611513,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 617013696318114,
+									"parameters": {
+										"variable": "currentScene",
+										"value": "1"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Video",
+									"sid": 613136595242373
+								},
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 472025494041937,
+									"disabled": true,
+									"parameters": {
+										"variable": "checkOnPlayed",
+										"value": "true"
+									}
+								},
+								{
+									"callFunction": "SetSceneLayersActive",
+									"sid": 366489226715220,
+									"parameters": [
+										"currentScene"
+									]
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 983283935521088,
+									"disabled": true,
+									"parameters": {
+										"seconds": "0.1",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "set-playback-rate",
+									"objectClass": "Video",
+									"sid": 141499200392602,
+									"disabled": true,
+									"parameters": {
+										"rate": "2"
+									}
+								}
+							],
+							"sid": 560534662225159
+						}
+					]
+				}
+			]
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Video Layer Routing",
+			"description": "Shared video playback transition hooks.",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-playback-event",
+							"objectClass": "Video",
+							"sid": 635938595097689,
+							"parameters": {
+								"event": "can-play-through"
+							}
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 710470869312919,
+							"parameters": {
+								"variable": "IsVideoReady"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-layer-visible",
+							"objectClass": "System",
+							"sid": 217553816093657,
+							"parameters": {
+								"layer": "\"S1_StartUI\"",
+								"visibility": "visible"
+							}
+						},
+						{
+							"callFunction": "SetSceneLayersActive",
+							"sid": 501903644320088,
+							"parameters": [
+								"1"
+							]
+						}
+					],
+					"sid": 527622826171034,
+					"disabled": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-playback-event",
+							"objectClass": "Video",
+							"sid": 695632003877312,
+							"parameters": {
+								"event": "played"
+							}
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 343262889989215,
+							"parameters": {
+								"variable": "checkOnPlayed"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 692867919364275,
+							"parameters": {
+								"variable": "checkOnPlayed",
+								"value": "false"
+							}
+						}
+					],
+					"sid": 651366524525522,
+					"disabled": true
+				}
+			]
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Restart Controls",
+			"description": "Global retry behavior.",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-touched-object",
+							"objectClass": "Touch",
+							"sid": 498205808775018,
+							"parameters": {
+								"object": "Retry",
+								"type": "start"
+							}
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 843393545985027,
+							"parameters": {
+								"variable": "gameOVer"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "restart-layout",
+							"objectClass": "System",
+							"sid": 843652419427872
+						},
+						{
+							"id": "reset-global-variables",
+							"objectClass": "System",
+							"sid": 997782279471280,
+							"parameters": {
+								"reset-static": false
+							}
+						}
+					],
+					"sid": 670993687440084
+				}
+			]
+		}
+	],
+	"sid": 162160671909231
+}

@@ -1,0 +1,68 @@
+{
+	"name": "Retry",
+	"plugin-id": "Sprite",
+	"sid": 211411523094899,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 512,
+						"height": 512,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 276669,
+						"collisionPoly": {
+							"points": [
+								0.6328125,
+								0.005859375,
+								0.80859375,
+								0.111328125,
+								0.966796875,
+								0.28125,
+								0.984375,
+								0.6015625,
+								0.962890625,
+								0.70703125,
+								0.87109375,
+								0.8671875,
+								0.51953125,
+								1,
+								0.279296875,
+								0.97265625,
+								0.04296875,
+								0.689453125,
+								0.005859375,
+								0.46484375,
+								0.03125,
+								0.328125,
+								0.3515625,
+								0.013671875
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 149691287017318,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

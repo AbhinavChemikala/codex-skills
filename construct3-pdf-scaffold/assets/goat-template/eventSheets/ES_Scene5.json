@@ -1,0 +1,3381 @@
+{
+	"name": "ES_Scene5",
+	"events": [
+		{
+			"eventType": "variable",
+			"name": "totalMatches",
+			"type": "number",
+			"initialValue": "4",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 977326595235016
+		},
+		{
+			"eventType": "variable",
+			"name": "matchCount",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 456621921714482
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "GlobalSheet"
+		},
+		{
+			"eventType": "variable",
+			"name": "currentLineUID",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 121115205542466
+		},
+		{
+			"eventType": "variable",
+			"name": "startY",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 785936624679121
+		},
+		{
+			"eventType": "variable",
+			"name": "startX",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 564442949035591
+		},
+		{
+			"eventType": "variable",
+			"name": "startPairId",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 229126802995381
+		},
+		{
+			"eventType": "variable",
+			"name": "startUID",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 241057107795331
+		},
+		{
+			"eventType": "variable",
+			"name": "isDragging",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 116659601871704
+		},
+		{
+			"eventType": "variable",
+			"name": "scene5State",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 943458854136803
+		},
+		{
+			"eventType": "variable",
+			"name": "ControlMethod",
+			"type": "string",
+			"initialValue": "desktop",
+			"comment": "\"desktop\" for keyboard/mouse, or \"touch\"",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 568697027271516
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Input Mode",
+			"description": "Desktop and touch control-mode detection.",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-any-click",
+							"objectClass": "Mouse",
+							"sid": 395733901598333
+						},
+						{
+							"id": "on-any-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 817845155490186
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 256801035702706,
+							"parameters": {
+								"variable": "ControlMethod",
+								"value": "\"desktop\""
+							}
+						}
+					],
+					"sid": 462075082615678,
+					"isOrBlock": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-any-touch-start",
+							"objectClass": "Touch",
+							"sid": 217134095776423
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 419222748651095,
+							"parameters": {
+								"variable": "ControlMethod",
+								"value": "\"mobile\""
+							}
+						}
+					],
+					"sid": 227379299752153
+				}
+			]
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Setup",
+			"description": "Scene 5 startup state and matching-card pinning.",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 485055917919204
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 410898250503682,
+							"parameters": {
+								"variable": "scene5State",
+								"value": "0"
+							}
+						}
+					],
+					"sid": 137270553130471,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "for-each",
+									"objectClass": "System",
+									"sid": 415906750588505,
+									"parameters": {
+										"object": "matchingTexts"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "matchingTexts",
+									"sid": 539671727740719,
+									"parameters": {
+										"instance-variable": "OrgX",
+										"value": "matchingTexts.X"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "matchingTexts",
+									"sid": 606375222078525,
+									"parameters": {
+										"instance-variable": "OrgY",
+										"value": "matchingTexts.Y"
+									}
+								},
+								{
+									"id": "pin-to-object-properties",
+									"objectClass": "matchingTexts",
+									"sid": 104804259930792,
+									"behaviorType": "Pin",
+									"parameters": {
+										"pin-to": "Rectangle5",
+										"x": true,
+										"y": true,
+										"angle": false,
+										"width-type": "no",
+										"height-type": "no",
+										"z": false
+									}
+								}
+							],
+							"sid": 366018356045707
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "for-each",
+									"objectClass": "System",
+									"sid": 845124070030245,
+									"parameters": {
+										"object": "ImageCard"
+									}
+								},
+								{
+									"id": "pick-by-comparison",
+									"objectClass": "System",
+									"sid": 972957991149711,
+									"parameters": {
+										"object": "ImageCard",
+										"expression": "ImageCard.LayerName",
+										"comparison": 0,
+										"value": "\"S5_MatchingActivity\""
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "ImageCard",
+									"sid": 609341145277911,
+									"parameters": {
+										"instance-variable": "pairID",
+										"comparison": 1,
+										"value": "-1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "pin-to-object-properties",
+									"objectClass": "ImageCard",
+									"sid": 604270994608665,
+									"behaviorType": "Pin",
+									"parameters": {
+										"pin-to": "Rectangle5",
+										"x": true,
+										"y": true,
+										"angle": false,
+										"width-type": "no",
+										"height-type": "no",
+										"z": false
+									}
+								}
+							],
+							"sid": 187373783198086
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"callFunction": "StartMatchingActivity",
+									"sid": 166862330006613
+								}
+							],
+							"sid": 563915794115880,
+							"disabled": true
+						}
+					]
+				}
+			]
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Matching Activity Setup And Completion",
+			"description": "Legacy drop guard, card arrival/exit animation, and completion transition.",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-drop",
+							"objectClass": "matchingTexts",
+							"sid": 224965584866745,
+							"behaviorType": "DragDrop"
+						},
+						{
+							"id": "is-any-playing",
+							"objectClass": "matchingTexts",
+							"sid": 677757130135668,
+							"behaviorType": "Tween",
+							"isInverted": true
+						},
+						{
+							"id": "pick-nearestfurthest",
+							"objectClass": "ImageCard",
+							"sid": 156638676765421,
+							"parameters": {
+								"which": "nearest",
+								"x": "matchingTexts.X",
+								"y": "matchingTexts.Y",
+								"pick-all-tied": false
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 608255266502229,
+							"parameters": {
+								"variable": "scene5State",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-active",
+							"objectClass": "gugu",
+							"sid": 630036352132100,
+							"behaviorType": "Sine",
+							"parameters": {
+								"state": "inactive"
+							}
+						}
+					],
+					"sid": 761594776083327,
+					"disabled": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "ImageCard",
+									"sid": 645995021134248,
+									"parameters": {
+										"instance-variable": "isMatched"
+									},
+									"isInverted": true
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 187014957377378,
+									"parameters": {
+										"first-value": "ImageCard.pairID",
+										"comparison": 0,
+										"second-value": "matchingTexts.pairID"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "tween-two-properties",
+									"objectClass": "matchingTexts",
+									"sid": 429103878951743,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "position",
+										"end-x": "ImageCard.X",
+										"end-y": "ImageCard.Y",
+										"time": ".2",
+										"ease": "easeinoutsine",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "set-enabled",
+									"objectClass": "matchingTexts",
+									"sid": 405160179669694,
+									"behaviorType": "DragDrop",
+									"parameters": {
+										"state": "disabled"
+									}
+								},
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "matchingTexts",
+									"sid": 975058068324941,
+									"parameters": {
+										"instance-variable": "isMatched",
+										"value": "true"
+									}
+								},
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "ImageCard",
+									"sid": 634925105449003,
+									"parameters": {
+										"instance-variable": "isMatched",
+										"value": "true"
+									}
+								},
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 800855711044210,
+									"parameters": {
+										"variable": "matchCount",
+										"value": "1"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 617813713402124,
+									"parameters": {
+										"audio-file": {
+											"path": "goat sound mehe"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"4\""
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "gugu",
+									"sid": 929977299899736,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "scale",
+										"end-x": "2.333333",
+										"end-y": "2.333333",
+										"time": ".2",
+										"ease": "easeoutback",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "yes",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 872895087976363,
+									"parameters": {
+										"seconds": ".2",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "gugu",
+									"sid": 721440451961758,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "scale",
+										"end-x": "2",
+										"end-y": "2",
+										"time": ".2",
+										"ease": "noease",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "yes",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 402756349899174,
+							"disabled": true,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 911576592520701,
+											"parameters": {
+												"variable": "matchCount",
+												"comparison": 0,
+												"value": "totalMatches"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 208725005557339,
+											"parameters": {
+												"variable": "scene5State",
+												"value": "2"
+											}
+										},
+										{
+											"callFunction": "IncrementStars",
+											"sid": 136353250435515
+										}
+									],
+									"sid": 683017675546342,
+									"disabled": true
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 190203418754826
+								}
+							],
+							"actions": [
+								{
+									"id": "tween-two-properties",
+									"objectClass": "matchingTexts",
+									"sid": 465450364139105,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "position",
+										"end-x": "matchingTexts.OrgX",
+										"end-y": "matchingTexts.OrgY",
+										"time": ".5",
+										"ease": "easeinoutsine",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "set-active",
+									"objectClass": "gugu",
+									"sid": 725298930160988,
+									"behaviorType": "Sine",
+									"parameters": {
+										"state": "active"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 369364974243870,
+									"parameters": {
+										"seconds": ".5",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "set-active",
+									"objectClass": "gugu",
+									"sid": 421404655192672,
+									"behaviorType": "Sine",
+									"parameters": {
+										"state": "inactive"
+									}
+								}
+							],
+							"sid": 597227857315896,
+							"disabled": true
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 113868643193114,
+							"parameters": {
+								"variable": "scene5State",
+								"comparison": 0,
+								"value": "2"
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 487306020613124
+						}
+					],
+					"actions": [
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 370285271345927,
+							"parameters": {
+								"seconds": ".5",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "tween-two-properties",
+							"objectClass": "Rectangle5",
+							"sid": 742410126575321,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "position",
+								"end-x": "1540.666667",
+								"end-y": "368.666667",
+								"time": ".5",
+								"ease": "easeinback",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 799578442129136,
+							"parameters": {
+								"seconds": ".5",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "set-layer-visible",
+							"objectClass": "System",
+							"sid": 685945675958101,
+							"parameters": {
+								"layer": "\"S5_MatchingActivity\"",
+								"visibility": "invisible"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 666442613484921,
+							"parameters": {
+								"variable": "scene5State",
+								"value": "3"
+							}
+						}
+					],
+					"sid": 718725062061194
+				}
+			]
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Connector Matching Interaction",
+			"description": "Line creation, live drag updates, correct matches, wrong matches, and cleanup.",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-touched-object",
+							"objectClass": "Touch",
+							"sid": 335930035624579,
+							"parameters": {
+								"object": "matchingTexts",
+								"type": "start"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 855804055867161,
+							"parameters": {
+								"variable": "scene5State",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "matchingTexts",
+							"sid": 888896005982961,
+							"parameters": {
+								"instance-variable": "isConnected"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "set-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 360163285889290,
+							"parameters": {
+								"variable": "isDragging",
+								"value": "true"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 546406070743300,
+							"parameters": {
+								"variable": "startX",
+								"value": "matchingTexts.X"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 285403174556670,
+							"parameters": {
+								"variable": "startY",
+								"value": "matchingTexts.Y"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 261774218704829,
+							"parameters": {
+								"variable": "startPairId",
+								"value": "matchingTexts.pairID"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 921517903654387,
+							"parameters": {
+								"variable": "startUID",
+								"value": "matchingTexts.UID"
+							}
+						},
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 799072362723839,
+							"parameters": {
+								"object-to-create": "ConnectorLine",
+								"layer": "\"S5_MatchingActivity\"",
+								"x": "startX",
+								"y": "startY",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 432009959531038,
+							"parameters": {
+								"object-to-create": "TrailFX",
+								"layer": "\"S5_MatchingActivity\"",
+								"x": "startX",
+								"y": "startY",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "move-to-object",
+							"objectClass": "ConnectorLine",
+							"sid": 644665439685622,
+							"parameters": {
+								"where": "in-front",
+								"object": "Rectangle5"
+							}
+						},
+						{
+							"id": "move-to-object",
+							"objectClass": "TrailFX",
+							"sid": 875136289374006,
+							"parameters": {
+								"where": "behind",
+								"object": "ConnectorLine"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 891375287452924,
+							"parameters": {
+								"variable": "currentLineUID",
+								"value": "ConnectorLine.UID"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "TrailFX",
+							"sid": 196038955403378,
+							"parameters": {
+								"instance-variable": "lineUID",
+								"value": "currentLineUID"
+							}
+						},
+						{
+							"id": "set-width",
+							"objectClass": "ConnectorLine",
+							"sid": 136795584898118,
+							"parameters": {
+								"width": "0.666667"
+							}
+						},
+						{
+							"id": "set-angle",
+							"objectClass": "ConnectorLine",
+							"sid": 956122067855784,
+							"parameters": {
+								"angle": "0"
+							}
+						},
+						{
+							"callFunction": "PlayV.O",
+							"sid": 539264782038976,
+							"parameters": [
+								"matchingTexts.pairID"
+							]
+						}
+					],
+					"sid": 201837687517882,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "matchingTexts",
+									"sid": 595533551886332,
+									"parameters": {
+										"instance-variable": "pairID",
+										"comparison": 0,
+										"value": "1"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 796220264167985,
+									"parameters": {
+										"variable": "ControlMethod",
+										"comparison": 1,
+										"value": "\"desktop\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 748695769295137,
+									"parameters": {
+										"audio-file": {
+											"path": "goat"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"matching\""
+									}
+								}
+							],
+							"sid": 235012539927873,
+							"disabled": true
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "matchingTexts",
+									"sid": 350382830188793,
+									"parameters": {
+										"instance-variable": "pairID",
+										"comparison": 0,
+										"value": "2"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 648156055211051,
+									"parameters": {
+										"variable": "ControlMethod",
+										"comparison": 1,
+										"value": "\"desktop\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 761558574777260,
+									"parameters": {
+										"audio-file": {
+											"path": "green"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"matching\""
+									}
+								}
+							],
+							"sid": 335167216345954,
+							"disabled": true
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "matchingTexts",
+									"sid": 470689198751916,
+									"parameters": {
+										"instance-variable": "pairID",
+										"comparison": 0,
+										"value": "3"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 846897633579455,
+									"parameters": {
+										"variable": "ControlMethod",
+										"comparison": 1,
+										"value": "\"desktop\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 637757765683278,
+									"parameters": {
+										"audio-file": {
+											"path": "Garden"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"matching\""
+									}
+								}
+							],
+							"sid": 360343375376703,
+							"disabled": true
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "matchingTexts",
+									"sid": 401901555346871,
+									"parameters": {
+										"instance-variable": "pairID",
+										"comparison": 0,
+										"value": "4"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 169872195583471,
+									"parameters": {
+										"variable": "ControlMethod",
+										"comparison": 1,
+										"value": "\"desktop\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 815170475091360,
+									"parameters": {
+										"audio-file": {
+											"path": "Grapes"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"matching\""
+									}
+								}
+							],
+							"sid": 868719289495822,
+							"disabled": true
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "pick-by-comparison",
+									"objectClass": "System",
+									"sid": 416767677152127,
+									"parameters": {
+										"object": "ArrowPrompt",
+										"expression": "ArrowPrompt.id",
+										"comparison": 0,
+										"value": "55"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "ArrowPrompt",
+									"sid": 694403681832076
+								}
+							],
+							"sid": 699770981965282
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 307952990781316
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 681692587049109,
+							"parameters": {
+								"variable": "isDragging"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 415674487423463,
+							"parameters": {
+								"variable": "scene5State",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 963578677963686,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "pick-by-comparison",
+									"objectClass": "System",
+									"sid": 967856735848746,
+									"parameters": {
+										"object": "ConnectorLine",
+										"expression": "ConnectorLine.UID",
+										"comparison": 0,
+										"value": "currentLineUID"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-angle",
+									"objectClass": "ConnectorLine",
+									"sid": 653392659768641,
+									"parameters": {
+										"angle": "angle(startX, startY, Touch.X, Touch.Y)\n"
+									}
+								},
+								{
+									"id": "set-width",
+									"objectClass": "ConnectorLine",
+									"sid": 528113702693452,
+									"parameters": {
+										"width": "distance(startX, startY, Touch.X, Touch.Y)"
+									}
+								}
+							],
+							"sid": 878351899491005,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "pick-by-comparison",
+											"objectClass": "System",
+											"sid": 531863293370959,
+											"parameters": {
+												"object": "TrailFX",
+												"expression": "TrailFX.lineUID",
+												"comparison": 0,
+												"value": "currentLineUID"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-position",
+											"objectClass": "TrailFX",
+											"sid": 349234161585200,
+											"parameters": {
+												"x": "Touch.X",
+												"y": "Touch.Y"
+											}
+										}
+									],
+									"sid": 680881302715393
+								}
+							]
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-any-touch-end",
+							"objectClass": "Touch",
+							"sid": 345844017166867
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 292044780872019,
+							"parameters": {
+								"variable": "isDragging"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 193042322932495,
+							"parameters": {
+								"variable": "scene5State",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 802716674580793,
+							"parameters": {
+								"first-value": "currentLineUID",
+								"comparison": 1,
+								"second-value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "log",
+							"objectClass": "Browser",
+							"sid": 353325485134221,
+							"parameters": {
+								"type": "log",
+								"message": "\"Played touch x: \" &Touch.X & \"Touch y: \" &Touch.Y"
+							}
+						}
+					],
+					"sid": 212505290694910,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "pick-overlapping-point",
+									"objectClass": "System",
+									"sid": 413122444421068,
+									"parameters": {
+										"object": "ImageCard",
+										"x": "Touch.X",
+										"y": "Touch.Y"
+									}
+								},
+								{
+									"id": "pick-by-comparison",
+									"objectClass": "System",
+									"sid": 981234567890123,
+									"parameters": {
+										"object": "ImageCard",
+										"expression": "ImageCard.LayerName",
+										"comparison": 0,
+										"value": "\"S5_MatchingActivity\""
+									}
+								},
+								{
+									"id": "pick-by-comparison",
+									"objectClass": "System",
+									"sid": 811066629245416,
+									"disabled": true,
+									"parameters": {
+										"object": "ConnectorLine",
+										"expression": "ConnectorLine.UID",
+										"comparison": 0,
+										"value": "currentLineUID"
+									}
+								},
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "ConnectorLine",
+									"sid": 309078828024661,
+									"disabled": true,
+									"parameters": {
+										"object": "ImageCard"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 548306849028779,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "ImageCard",
+											"sid": 417490312719032,
+											"parameters": {
+												"instance-variable": "pairID",
+												"comparison": 0,
+												"value": "startPairId"
+											}
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "ImageCard",
+											"sid": 141157447560491,
+											"parameters": {
+												"instance-variable": "isOccupied"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [],
+									"sid": 632327152320548,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "pick-by-comparison",
+													"objectClass": "System",
+													"sid": 270058170887947,
+													"parameters": {
+														"object": "ConnectorLine",
+														"expression": "ConnectorLine.UID",
+														"comparison": 0,
+														"value": "currentLineUID"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-angle",
+													"objectClass": "ConnectorLine",
+													"sid": 702417702995177,
+													"parameters": {
+														"angle": "angle(startX, startY, ImageCard.X, ImageCard.Y)\n"
+													}
+												},
+												{
+													"id": "set-width",
+													"objectClass": "ConnectorLine",
+													"sid": 593682008309779,
+													"parameters": {
+														"width": "distance(startX, startY, ImageCard.X, ImageCard.Y)"
+													}
+												}
+											],
+											"sid": 414495990551249,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "pick-by-comparison",
+															"objectClass": "System",
+															"sid": 924763610157993,
+															"parameters": {
+																"object": "TrailFX",
+																"expression": "TrailFX.lineUID",
+																"comparison": 0,
+																"value": "currentLineUID"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-position",
+															"objectClass": "TrailFX",
+															"sid": 589411978516419,
+															"parameters": {
+																"x": "Touch.X",
+																"y": "Touch.Y"
+															}
+														}
+													],
+													"sid": 293328391247691
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "pick-by-comparison",
+													"objectClass": "System",
+													"sid": 876988715839000,
+													"parameters": {
+														"object": "matchingTexts",
+														"expression": "matchingTexts.UID",
+														"comparison": 0,
+														"value": "startUID"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 799578090114510,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "pick-by-comparison",
+															"objectClass": "System",
+															"sid": 195785981998155,
+															"parameters": {
+																"object": "TrailFX",
+																"expression": "TrailFX.lineUID",
+																"comparison": 0,
+																"value": "currentLineUID"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "destroy",
+															"objectClass": "TrailFX",
+															"sid": 356295487168492
+														}
+													],
+													"sid": 643823912001548
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "pick-by-comparison",
+															"objectClass": "System",
+															"sid": 158793446688825,
+															"parameters": {
+																"object": "goatS2",
+																"expression": "goatS2.pairID",
+																"comparison": 0,
+																"value": "-1"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "play",
+															"objectClass": "Audio",
+															"sid": 242969517444409,
+															"parameters": {
+																"audio-file": {
+																	"path": "goat sound mehe"
+																},
+																"loop": "not-looping",
+																"volume": "0",
+																"stereo-pan": "0",
+																"tag-optional": "\"4\""
+															}
+														},
+														{
+															"id": "set-animation",
+															"objectClass": "goatS2",
+															"sid": 353136075116344,
+															"parameters": {
+																"animation": "\"1\"",
+																"from": "beginning"
+															}
+														}
+													],
+													"sid": 584002462952952
+												},
+												{
+													"eventType": "block",
+													"conditions": [],
+													"actions": [
+														{
+															"id": "set-boolean-instvar",
+															"objectClass": "matchingTexts",
+															"sid": 583774313090299,
+															"parameters": {
+																"instance-variable": "isConnected",
+																"value": "true"
+															}
+														},
+														{
+															"id": "pin-to-object-properties",
+															"objectClass": "ConnectorLine",
+															"sid": 369758300079735,
+															"behaviorType": "Pin",
+															"parameters": {
+																"pin-to": "Rectangle5",
+																"x": true,
+																"y": true,
+																"angle": false,
+																"width-type": "no",
+																"height-type": "no",
+																"z": false
+															}
+														},
+														{
+															"id": "set-boolean-instvar",
+															"objectClass": "ImageCard",
+															"sid": 950748685121690,
+															"parameters": {
+																"instance-variable": "isMatched",
+																"value": "true"
+															}
+														},
+														{
+															"id": "set-boolean-instvar",
+															"objectClass": "ImageCard",
+															"sid": 355079796520185,
+															"parameters": {
+																"instance-variable": "isOccupied",
+																"value": "true"
+															}
+														},
+														{
+															"id": "move-to-object",
+															"objectClass": "ConnectorLine",
+															"sid": 201637103432250,
+															"disabled": true,
+															"parameters": {
+																"where": "behind",
+																"object": "ImageCard"
+															}
+														},
+														{
+															"id": "set-boolean-eventvar",
+															"objectClass": "System",
+															"sid": 423920322184957,
+															"parameters": {
+																"variable": "isDragging",
+																"value": "false"
+															}
+														},
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 564312074875435,
+															"parameters": {
+																"variable": "currentLineUID",
+																"value": "0"
+															}
+														},
+														{
+															"id": "add-to-eventvar",
+															"objectClass": "System",
+															"sid": 874986803450254,
+															"parameters": {
+																"variable": "matchCount",
+																"value": "1"
+															}
+														}
+													],
+													"sid": 541449004887863,
+													"children": [
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "compare-eventvar",
+																	"objectClass": "System",
+																	"sid": 864586872624227,
+																	"parameters": {
+																		"variable": "matchCount",
+																		"comparison": 0,
+																		"value": "totalMatches"
+																	}
+																}
+															],
+															"actions": [
+																{
+																	"callFunction": "IncrementStars",
+																	"sid": 179776250045056
+																},
+																{
+																	"id": "wait",
+																	"objectClass": "System",
+																	"sid": 964843297751381,
+																	"parameters": {
+																		"seconds": "1.0",
+																		"use-timescale": true
+																	}
+																},
+																{
+																	"id": "set-eventvar-value",
+																	"objectClass": "System",
+																	"sid": 774239809665726,
+																	"parameters": {
+																		"variable": "scene5State",
+																		"value": "2"
+																	}
+																}
+															],
+															"sid": 974126090119383
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 391979097161398
+										}
+									],
+									"actions": [],
+									"sid": 572605824471924,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "pick-by-comparison",
+													"objectClass": "System",
+													"sid": 345392307146677,
+													"parameters": {
+														"object": "ConnectorLine",
+														"expression": "ConnectorLine.UID",
+														"comparison": 0,
+														"value": "currentLineUID"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 780552652650039,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "is-overlapping-another-object",
+															"objectClass": "ConnectorLine",
+															"sid": 105259049086167,
+															"disabled": true,
+															"parameters": {
+																"object": "ImageCard"
+															}
+														},
+														{
+															"id": "is-boolean-instance-variable-set",
+															"objectClass": "ImageCard",
+															"sid": 930785444441661,
+															"parameters": {
+																"instance-variable": "isOccupied"
+															},
+															"isInverted": true
+														}
+													],
+													"actions": [
+														{
+															"id": "unpin",
+															"objectClass": "ImageCard",
+															"sid": 893976216668988,
+															"behaviorType": "Pin"
+														},
+														{
+															"id": "set-active",
+															"objectClass": "ImageCard",
+															"sid": 575800996297513,
+															"behaviorType": "Sine2",
+															"parameters": {
+																"state": "active"
+															}
+														},
+														{
+															"id": "play",
+															"objectClass": "Audio",
+															"sid": 448227620717801,
+															"parameters": {
+																"audio-file": {
+																	"path": "wrong choice sfx"
+																},
+																"loop": "not-looping",
+																"volume": "0",
+																"stereo-pan": "0",
+																"tag-optional": "\"\""
+															}
+														},
+														{
+															"id": "log",
+															"objectClass": "Browser",
+															"sid": 620753916464279,
+															"parameters": {
+																"type": "log",
+																"message": "\"Played\""
+															}
+														},
+														{
+															"id": "log",
+															"objectClass": "Browser",
+															"sid": 167627073919109,
+															"parameters": {
+																"type": "log",
+																"message": "\"Played sHAKE\""
+															}
+														},
+														{
+															"id": "log",
+															"objectClass": "Browser",
+															"sid": 708293759346496,
+															"parameters": {
+																"type": "log",
+																"message": "\"Played sHAKE ON : \"&ImageCard.pairID"
+															}
+														},
+														{
+															"id": "wait",
+															"objectClass": "System",
+															"sid": 496539382066310,
+															"parameters": {
+																"seconds": ".5",
+																"use-timescale": true
+															}
+														},
+														{
+															"id": "set-active",
+															"objectClass": "ImageCard",
+															"sid": 321143142241996,
+															"behaviorType": "Sine2",
+															"parameters": {
+																"state": "inactive"
+															}
+														},
+														{
+															"id": "pin-to-object-properties",
+															"objectClass": "ImageCard",
+															"sid": 735196946212565,
+															"behaviorType": "Pin",
+															"parameters": {
+																"pin-to": "Rectangle5",
+																"x": true,
+																"y": true,
+																"angle": false,
+																"width-type": "no",
+																"height-type": "no",
+																"z": false
+															}
+														}
+													],
+													"sid": 164666089053735
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "pick-by-comparison",
+															"objectClass": "System",
+															"sid": 947505744413411,
+															"parameters": {
+																"object": "TrailFX",
+																"expression": "TrailFX.lineUID",
+																"comparison": 0,
+																"value": "currentLineUID"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "destroy",
+															"objectClass": "TrailFX",
+															"sid": 933642162964769
+														}
+													],
+													"sid": 898444918242134
+												},
+												{
+													"eventType": "block",
+													"conditions": [],
+													"actions": [
+														{
+															"id": "set-boolean-eventvar",
+															"objectClass": "System",
+															"sid": 304331141944821,
+															"parameters": {
+																"variable": "isDragging",
+																"value": "false"
+															}
+														},
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 196218542093626,
+															"parameters": {
+																"variable": "currentLineUID",
+																"value": "0"
+															}
+														},
+														{
+															"id": "destroy",
+															"objectClass": "ConnectorLine",
+															"sid": 301266689273950
+														}
+													],
+													"sid": 206659803375324
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 164612410840313
+								}
+							],
+							"actions": [],
+							"sid": 519591565431554,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "pick-by-comparison",
+											"objectClass": "System",
+											"sid": 442719653496771,
+											"parameters": {
+												"object": "ConnectorLine",
+												"expression": "ConnectorLine.UID",
+												"comparison": 0,
+												"value": "currentLineUID"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 365632158054874,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "pick-by-comparison",
+													"objectClass": "System",
+													"sid": 418410882440885,
+													"parameters": {
+														"object": "TrailFX",
+														"expression": "TrailFX.lineUID",
+														"comparison": 0,
+														"value": "currentLineUID"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "destroy",
+													"objectClass": "TrailFX",
+													"sid": 332578509606934
+												}
+											],
+											"sid": 749704137544387
+										},
+										{
+											"eventType": "block",
+											"conditions": [],
+											"actions": [
+												{
+													"id": "set-boolean-eventvar",
+													"objectClass": "System",
+													"sid": 636058390438468,
+													"parameters": {
+														"variable": "isDragging",
+														"value": "false"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 231122001708400,
+													"parameters": {
+														"variable": "currentLineUID",
+														"value": "0"
+													}
+												},
+												{
+													"id": "destroy",
+													"objectClass": "ConnectorLine",
+													"sid": 380597691432981
+												}
+											],
+											"sid": 398513535022337
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Video And Scene Flow",
+			"description": "Video playback hooks, narration progression, and scene completion.",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-playback-event",
+							"objectClass": "Video",
+							"sid": 780894389698620,
+							"parameters": {
+								"event": "can-play-through"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "play",
+							"objectClass": "Video",
+							"sid": 852531293152332
+						},
+						{
+							"id": "set-layer-visible",
+							"objectClass": "System",
+							"sid": 908744560972123,
+							"parameters": {
+								"layer": "\"UI\"",
+								"visibility": "visible"
+							}
+						}
+					],
+					"sid": 361251532712178,
+					"disabled": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "pick-by-comparison",
+									"objectClass": "System",
+									"sid": 265938308506588,
+									"parameters": {
+										"object": "fade",
+										"expression": "fade.loader",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "tween-one-property",
+									"objectClass": "fade",
+									"sid": 378906093832224,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetOpacity",
+										"end-value": "0",
+										"time": ".5",
+										"ease": "default",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 595183388859009,
+							"disabled": true
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-playing",
+							"objectClass": "Video",
+							"sid": 367026526955521
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 647774041323666,
+							"parameters": {
+								"variable": "currentScene",
+								"comparison": 0,
+								"value": "5"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "log",
+							"objectClass": "Browser",
+							"sid": 837997040942142,
+							"parameters": {
+								"type": "log",
+								"message": "Video.PlaybackTime"
+							}
+						}
+					],
+					"sid": 412926498224883,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 262045924073476,
+									"parameters": {
+										"first-value": "Video.PlaybackTime",
+										"comparison": 5,
+										"second-value": "154.813"
+									}
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 707829303041270
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 217475844813609,
+									"parameters": {
+										"variable": "scene5State",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "pause",
+									"objectClass": "Video",
+									"sid": 323598915189710
+								},
+								{
+									"callFunction": "StartMatchingActivity",
+									"sid": 853477090969066
+								}
+							],
+							"sid": 175111606469761
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 931341243635811,
+									"parameters": {
+										"first-value": "Video.PlaybackTime",
+										"comparison": 5,
+										"second-value": "180.040"
+									}
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 255180718602156
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 835737182355454,
+									"parameters": {
+										"variable": "scene5State",
+										"comparison": 0,
+										"value": "3"
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "IncrementScene",
+									"sid": 309771108971225
+								}
+							],
+							"sid": 706932609658882
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 278082734215448,
+									"parameters": {
+										"first-value": "Video.PlaybackTime",
+										"comparison": 5,
+										"second-value": "159.416"
+									}
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 777229130409382
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 217686561420488,
+									"parameters": {
+										"variable": "scene5State",
+										"comparison": 0,
+										"value": "3"
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "AnimateCards",
+									"sid": 392102211725352
+								}
+							],
+							"sid": 868564597891651
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 600934823492122,
+									"parameters": {
+										"first-value": "Video.PlaybackTime",
+										"comparison": 5,
+										"second-value": "33.7"
+									}
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 837034221827621
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 714722154920525,
+									"parameters": {
+										"variable": "scene4State",
+										"comparison": 0,
+										"value": "3"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "pause",
+									"objectClass": "Video",
+									"sid": 328062924269231
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 861260465425762,
+									"parameters": {
+										"variable": "scene4State",
+										"value": "0"
+									}
+								}
+							],
+							"sid": 344819082380199,
+							"disabled": true
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 200979292421642,
+							"parameters": {
+								"variable": "scene5State",
+								"comparison": 0,
+								"value": "3"
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 422023664353743
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 895195270768968,
+							"parameters": {
+								"variable": "currentScene",
+								"comparison": 0,
+								"value": "5"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "play",
+							"objectClass": "Video",
+							"sid": 268326954823736
+						},
+						{
+							"id": "log",
+							"objectClass": "Browser",
+							"sid": 131367534646096,
+							"parameters": {
+								"type": "log",
+								"message": "\"Resume\""
+							}
+						}
+					],
+					"sid": 723827062802292
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 465904307537569,
+							"parameters": {
+								"variable": "scene5State",
+								"comparison": 0,
+								"value": "6"
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 921947755810988
+						}
+					],
+					"actions": [
+						{
+							"id": "play",
+							"objectClass": "Video",
+							"sid": 851580950975827
+						},
+						{
+							"id": "log",
+							"objectClass": "Browser",
+							"sid": 519970918039718,
+							"parameters": {
+								"type": "log",
+								"message": "\"Resume\""
+							}
+						}
+					],
+					"sid": 635771970364323,
+					"disabled": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "has-ended",
+							"objectClass": "Video",
+							"sid": 951330825757692
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 675789200745221,
+							"parameters": {
+								"variable": "currentScene",
+								"comparison": 0,
+								"value": "5"
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 839817187794605
+						}
+					],
+					"actions": [
+						{
+							"id": "log",
+							"objectClass": "Browser",
+							"sid": 672005459629819,
+							"parameters": {
+								"type": "log",
+								"message": "\"Ended\""
+							}
+						},
+						{
+							"id": "go-to-nextprevious-layout",
+							"objectClass": "System",
+							"sid": 825119984397659,
+							"disabled": true,
+							"parameters": {
+								"which": "next"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 185603625453408,
+							"disabled": true,
+							"parameters": {
+								"variable": "sceneState",
+								"value": "5"
+							}
+						}
+					],
+					"sid": 716520801084065,
+					"disabled": true
+				}
+			]
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Card Animation Function",
+			"description": "Scene 5 image-card reveal and feedback animation helper.",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"functionName": "AnimateCards",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [],
+					"sid": 111048790029768,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [],
+							"sid": 863945363735286
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "pick-by-comparison",
+									"objectClass": "System",
+									"sid": 206196256247898,
+									"disabled": true,
+									"parameters": {
+										"object": "ImageCard",
+										"expression": "ImageCard.pairID",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 168436345410591,
+									"parameters": {
+										"seconds": "1.3",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 527342238791192,
+									"parameters": {
+										"object-to-create": "goatS2",
+										"layer": "\"S5_Game\"",
+										"x": "962",
+										"y": "333.333333",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-active",
+									"objectClass": "goatS2",
+									"sid": 589521409754024,
+									"behaviorType": "Sine2",
+									"parameters": {
+										"state": "inactive"
+									}
+								},
+								{
+									"id": "set-scale",
+									"objectClass": "goatS2",
+									"sid": 619924557326240,
+									"parameters": {
+										"scale": "0"
+									}
+								},
+								{
+									"id": "set-animation",
+									"objectClass": "goatS2",
+									"sid": 464354739785909,
+									"parameters": {
+										"animation": "\"Default\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "goatS2",
+									"sid": 208543084028282,
+									"parameters": {
+										"frame-number": "1"
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "goatS2",
+									"sid": 646511804733605,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "scale",
+										"end-x": "0.333333",
+										"end-y": "0.333333",
+										"time": ".5",
+										"ease": "easeoutback",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 538660996512459,
+									"parameters": {
+										"seconds": "1",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "goatS2",
+									"sid": 324835432112760,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "scale",
+										"end-x": "0",
+										"end-y": "0",
+										"time": ".5",
+										"ease": "easeinback",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 259876298649881,
+									"parameters": {
+										"seconds": ".5",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "destroy",
+									"objectClass": "goatS2",
+									"sid": 459104037959698
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 884000574258552,
+									"parameters": {
+										"seconds": "1.5",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 581663829595660,
+									"parameters": {
+										"object-to-create": "Ellipse",
+										"layer": "\"S5_Game\"",
+										"x": "962",
+										"y": "333.333333",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-active",
+									"objectClass": "Ellipse",
+									"sid": 650489214244130,
+									"behaviorType": "Sine2",
+									"parameters": {
+										"state": "inactive"
+									}
+								},
+								{
+									"id": "set-scale",
+									"objectClass": "Ellipse",
+									"sid": 331723910418668,
+									"parameters": {
+										"scale": "0"
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "Ellipse",
+									"sid": 675775307966374,
+									"parameters": {
+										"frame-number": "2"
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "Ellipse",
+									"sid": 303258619950483,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "scale",
+										"end-x": "0.333333",
+										"end-y": "0.333333",
+										"time": ".5",
+										"ease": "easeoutback",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 415890382145154,
+									"parameters": {
+										"seconds": "1",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "Ellipse",
+									"sid": 850903351526929,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "scale",
+										"end-x": "0",
+										"end-y": "0",
+										"time": ".5",
+										"ease": "easeinback",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 288957620869144,
+									"parameters": {
+										"seconds": ".5",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "destroy",
+									"objectClass": "Ellipse",
+									"sid": 635114713395906
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 163125871940613,
+									"parameters": {
+										"seconds": "1.5",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 879869662081600,
+									"parameters": {
+										"object-to-create": "image2",
+										"layer": "\"S5_Game\"",
+										"x": "962",
+										"y": "333.333333",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-active",
+									"objectClass": "image2",
+									"sid": 376776375180567,
+									"behaviorType": "Sine2",
+									"parameters": {
+										"state": "inactive"
+									}
+								},
+								{
+									"id": "set-scale",
+									"objectClass": "image2",
+									"sid": 954836818534111,
+									"parameters": {
+										"scale": "0"
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "image2",
+									"sid": 974061383050872,
+									"parameters": {
+										"frame-number": "1"
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "image2",
+									"sid": 833684166440088,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "scale",
+										"end-x": "0.333333",
+										"end-y": "0.333333",
+										"time": ".5",
+										"ease": "easeoutback",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 422141029300565,
+									"parameters": {
+										"seconds": "1",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "image2",
+									"sid": 642348829394338,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "scale",
+										"end-x": "0",
+										"end-y": "0",
+										"time": ".5",
+										"ease": "easeinback",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 979388654853522,
+									"parameters": {
+										"seconds": ".5",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "destroy",
+									"objectClass": "image2",
+									"sid": 246512602179085
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 911982554803930,
+									"parameters": {
+										"seconds": "1.5",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 583288990435173,
+									"parameters": {
+										"object-to-create": "image3",
+										"layer": "\"S5_Game\"",
+										"x": "962",
+										"y": "333.333333",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-active",
+									"objectClass": "image3",
+									"sid": 561786817991932,
+									"behaviorType": "Sine2",
+									"parameters": {
+										"state": "inactive"
+									}
+								},
+								{
+									"id": "set-scale",
+									"objectClass": "image3",
+									"sid": 853851490273653,
+									"parameters": {
+										"scale": "0"
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "image3",
+									"sid": 807682501863266,
+									"parameters": {
+										"frame-number": "2"
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "image3",
+									"sid": 478430607365201,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "scale",
+										"end-x": "0.333333",
+										"end-y": "0.333333",
+										"time": ".5",
+										"ease": "easeoutback",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 624006365303817,
+									"parameters": {
+										"seconds": "1",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "image3",
+									"sid": 305544473513297,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "scale",
+										"end-x": "0",
+										"end-y": "0",
+										"time": ".5",
+										"ease": "easeinback",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 710635713397796,
+									"parameters": {
+										"seconds": ".5",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "destroy",
+									"objectClass": "image3",
+									"sid": 333091324144839
+								}
+							],
+							"sid": 800753176714326
+						}
+					]
+				}
+			]
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Guide Prompt",
+			"description": "Pointer-driven tutorial prompt handling.",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "cursor-is-over-object",
+							"objectClass": "Mouse",
+							"sid": 726644775684617,
+							"parameters": {
+								"object": "matchingTexts"
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 457135137364664
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 262351754309271,
+							"parameters": {
+								"variable": "ControlMethod",
+								"comparison": 0,
+								"value": "\"desktop\""
+							}
+						}
+					],
+					"actions": [],
+					"sid": 384158988460139,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 401260938516975,
+									"parameters": {
+										"variable": "scene5State",
+										"comparison": 0,
+										"value": "1"
+									}
+								},
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "matchingTexts",
+									"sid": 295536800880961,
+									"parameters": {
+										"instance-variable": "isConnected"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "PlayV.O",
+									"sid": 381046418283684,
+									"parameters": [
+										"matchingTexts.pairID"
+									]
+								}
+							],
+							"sid": 196763232319638
+						}
+					]
+				}
+			]
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Matching Functions",
+			"description": "Activity entry and matching voice-over helper functions.",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"functionName": "StartMatchingActivity",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [],
+					"sid": 425603154651713,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "set-layer-visible",
+									"objectClass": "System",
+									"sid": 583809269082007,
+									"parameters": {
+										"layer": "\"S5_MatchingActivity\"",
+										"visibility": "visible"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 346081498163939,
+									"parameters": {
+										"variable": "scene5State",
+										"value": "1"
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "Rectangle5",
+									"sid": 210988800804210,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "position",
+										"end-x": "998",
+										"end-y": "368.666667",
+										"time": ".5",
+										"ease": "easeoutback",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 847287798823724,
+									"disabled": true,
+									"parameters": {
+										"variable": "scene3State",
+										"value": "2"
+									}
+								},
+								{
+									"id": "set-opacity",
+									"objectClass": "ArrowPrompt",
+									"sid": 239000280236761,
+									"disabled": true,
+									"parameters": {
+										"opacity": "100"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 730176388552780,
+									"parameters": {
+										"seconds": ".5",
+										"use-timescale": true
+									}
+								}
+							],
+							"sid": 340374101835736,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [],
+									"sid": 955153715260374
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "pick-by-comparison",
+											"objectClass": "System",
+											"sid": 163352578024681,
+											"parameters": {
+												"object": "ArrowPrompt",
+												"expression": "ArrowPrompt.id",
+												"comparison": 0,
+												"value": "55"
+											}
+										},
+										{
+											"id": "pick-by-comparison",
+											"objectClass": "System",
+											"sid": 326295112701765,
+											"parameters": {
+												"object": "matchingTexts",
+												"expression": "matchingTexts.pairID",
+												"comparison": 0,
+												"value": "4"
+											}
+										},
+										{
+											"id": "pick-by-comparison",
+											"objectClass": "System",
+											"sid": 587635021624629,
+											"parameters": {
+												"object": "ImageCard",
+												"expression": "ImageCard.pairID",
+												"comparison": 0,
+												"value": "4"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-position",
+											"objectClass": "ArrowPrompt",
+											"sid": 685768974075092,
+											"parameters": {
+												"x": "matchingTexts.X",
+												"y": "matchingTexts.Y+36.666667"
+											}
+										},
+										{
+											"id": "set-enabled",
+											"objectClass": "ArrowPrompt",
+											"sid": 205801556275202,
+											"behaviorType": "Tween",
+											"parameters": {
+												"mode": "enabled"
+											}
+										},
+										{
+											"id": "tween-two-properties",
+											"objectClass": "ArrowPrompt",
+											"sid": 553747652005489,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "position",
+												"end-x": "ImageCard.X + 13.333333",
+												"end-y": "ImageCard.Y + 33.333333",
+												"time": "2.5",
+												"ease": "easeinoutsine",
+												"destroy-on-complete": "no",
+												"loop": "yes",
+												"ping-pong": "no",
+												"repeat-count": "-1"
+											}
+										}
+									],
+									"sid": 735114767657811
+								}
+							]
+						}
+					]
+				},
+				{
+					"functionName": "PlayV.O",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [
+						{
+							"name": "pairID",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"sid": 236004511527466
+						}
+					],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [],
+					"sid": 433116034204560,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [],
+							"sid": 477087122522215,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 507284054227950,
+											"parameters": {
+												"variable": "pairID",
+												"comparison": 0,
+												"value": "1"
+											}
+										},
+										{
+											"id": "is-tag-playing",
+											"objectClass": "Audio",
+											"sid": 856513187044409,
+											"parameters": {
+												"tag": "\"goat\""
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "stop",
+											"objectClass": "Audio",
+											"sid": 447273475908845,
+											"parameters": {
+												"tag": "\"garden\""
+											}
+										},
+										{
+											"id": "stop",
+											"objectClass": "Audio",
+											"sid": 893959232826551,
+											"parameters": {
+												"tag": "\"goat\""
+											}
+										},
+										{
+											"id": "stop",
+											"objectClass": "Audio",
+											"sid": 398615449242735,
+											"parameters": {
+												"tag": "\"green\""
+											}
+										},
+										{
+											"id": "stop",
+											"objectClass": "Audio",
+											"sid": 529469182965400,
+											"parameters": {
+												"tag": "\"grapes\""
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 462327020846593,
+											"parameters": {
+												"audio-file": {
+													"path": "goat"
+												},
+												"loop": "not-looping",
+												"volume": "0",
+												"stereo-pan": "0",
+												"tag-optional": "\"goat\""
+											}
+										}
+									],
+									"sid": 944610366864906
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-tag-playing",
+											"objectClass": "Audio",
+											"sid": 630600670527526,
+											"parameters": {
+												"tag": "\"green\""
+											},
+											"isInverted": true
+										},
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 681657267694584,
+											"parameters": {
+												"variable": "pairID",
+												"comparison": 0,
+												"value": "2"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "stop",
+											"objectClass": "Audio",
+											"sid": 939056892383794,
+											"parameters": {
+												"tag": "\"garden\""
+											}
+										},
+										{
+											"id": "stop",
+											"objectClass": "Audio",
+											"sid": 929378403353875,
+											"parameters": {
+												"tag": "\"goat\""
+											}
+										},
+										{
+											"id": "stop",
+											"objectClass": "Audio",
+											"sid": 850753578761213,
+											"parameters": {
+												"tag": "\"green\""
+											}
+										},
+										{
+											"id": "stop",
+											"objectClass": "Audio",
+											"sid": 591181191377892,
+											"parameters": {
+												"tag": "\"grapes\""
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 241313857260858,
+											"parameters": {
+												"audio-file": {
+													"path": "green"
+												},
+												"loop": "not-looping",
+												"volume": "0",
+												"stereo-pan": "0",
+												"tag-optional": "\"green\""
+											}
+										}
+									],
+									"sid": 333447316643903
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 636142144944082,
+											"parameters": {
+												"variable": "pairID",
+												"comparison": 0,
+												"value": "3"
+											}
+										},
+										{
+											"id": "is-tag-playing",
+											"objectClass": "Audio",
+											"sid": 908576847407775,
+											"parameters": {
+												"tag": "\"garden\""
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "stop",
+											"objectClass": "Audio",
+											"sid": 277022606803129,
+											"parameters": {
+												"tag": "\"garden\""
+											}
+										},
+										{
+											"id": "stop",
+											"objectClass": "Audio",
+											"sid": 355923359844699,
+											"parameters": {
+												"tag": "\"goat\""
+											}
+										},
+										{
+											"id": "stop",
+											"objectClass": "Audio",
+											"sid": 275006996904486,
+											"parameters": {
+												"tag": "\"green\""
+											}
+										},
+										{
+											"id": "stop",
+											"objectClass": "Audio",
+											"sid": 455965297083588,
+											"parameters": {
+												"tag": "\"grapes\""
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 813093548586355,
+											"parameters": {
+												"audio-file": {
+													"path": "Garden"
+												},
+												"loop": "not-looping",
+												"volume": "0",
+												"stereo-pan": "0",
+												"tag-optional": "\"garden\""
+											}
+										}
+									],
+									"sid": 386865801207164
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 281723065039160,
+											"parameters": {
+												"variable": "pairID",
+												"comparison": 0,
+												"value": "4"
+											}
+										},
+										{
+											"id": "is-tag-playing",
+											"objectClass": "Audio",
+											"sid": 514088340484566,
+											"parameters": {
+												"tag": "\"grapes\""
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "stop",
+											"objectClass": "Audio",
+											"sid": 633831084693371,
+											"parameters": {
+												"tag": "\"garden\""
+											}
+										},
+										{
+											"id": "stop",
+											"objectClass": "Audio",
+											"sid": 536756497364599,
+											"parameters": {
+												"tag": "\"goat\""
+											}
+										},
+										{
+											"id": "stop",
+											"objectClass": "Audio",
+											"sid": 669566046169598,
+											"parameters": {
+												"tag": "\"green\""
+											}
+										},
+										{
+											"id": "stop",
+											"objectClass": "Audio",
+											"sid": 989474763635882,
+											"parameters": {
+												"tag": "\"grapes\""
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 750294164594738,
+											"parameters": {
+												"audio-file": {
+													"path": "Grapes"
+												},
+												"loop": "not-looping",
+												"volume": "0",
+												"stereo-pan": "0",
+												"tag-optional": "\"grapes\""
+											}
+										},
+										{
+											"id": "log",
+											"objectClass": "Browser",
+											"sid": 355790128838015,
+											"parameters": {
+												"type": "log",
+												"message": "\"Mobile\""
+											}
+										}
+									],
+									"sid": 970648176172656
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Debug",
+			"description": "Temporary diagnostic events.",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 448850206387710
+						}
+					],
+					"actions": [
+						{
+							"id": "log",
+							"objectClass": "Browser",
+							"sid": 432740106555228,
+							"parameters": {
+								"type": "log",
+								"message": "\"Played touch x: \" &Touch.X & \"Touch y: \" &Touch.Y"
+							}
+						}
+					],
+					"sid": 658000544302934,
+					"disabled": true
+				}
+			]
+		}
+	],
+	"sid": 166635188865285
+}
