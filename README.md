@@ -6,6 +6,22 @@ Custom Codex skills for PDF workflows and Construct 3 project automation.
 
 These commands install the skills into Codex's local skills folder. Restart Codex, or start a new Codex thread, after installing so the skills are discovered.
 
+### Install With Codex
+
+Open Codex and paste this prompt:
+
+```text
+Install the Codex skills from https://github.com/AbhinavChemikala/codex-skills into my local Codex skills folder.
+
+Please:
+1. Clone the repo to a temporary folder.
+2. Create my local skills folder if it does not exist.
+3. Copy the skill folders into the local skills folder without deleting any unrelated existing skills.
+4. Tell me which skills were installed and whether I need to restart Codex or open a new thread.
+```
+
+Codex should install the skills into `~/.codex/skills` on macOS/Linux or `$HOME\.codex\skills` on Windows. If your setup uses the older `~/.agents/skills` path, tell Codex to use that folder instead.
+
 ### macOS/Linux
 
 Fresh install when you do not already have a local skills folder:
