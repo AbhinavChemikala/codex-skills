@@ -1,0 +1,1688 @@
+{
+	"name": "ES_Scene1",
+	"events": [
+		{
+			"eventType": "include",
+			"includeSheet": "GlobalSheet"
+		},
+		{
+			"eventType": "variable",
+			"name": "OffsetsLoaded",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 202735082738691
+		},
+		{
+			"eventType": "variable",
+			"name": "offsetJSON",
+			"type": "string",
+			"initialValue": "",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 481817034198638
+		},
+		{
+			"eventType": "variable",
+			"name": "sceneState",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 505212266820721
+		},
+		{
+			"eventType": "variable",
+			"name": "leafTappedCount",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 976460973553360
+		},
+		{
+			"eventType": "variable",
+			"name": "gPoppedCount",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 613639392463500
+		},
+		{
+			"eventType": "variable",
+			"name": "totalG",
+			"type": "number",
+			"initialValue": "6",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 963742985574737
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Setup",
+			"description": "Initial Scene 1 object state, offsets, and startup preparation.",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 416779002708401
+						}
+					],
+					"actions": [],
+					"sid": 474266496495831,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "for-each",
+									"objectClass": "System",
+									"sid": 206933714325973,
+									"parameters": {
+										"object": "FloatingG"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "FloatingG",
+									"sid": 156967022397764,
+									"parameters": {
+										"instance-variable": "orgX",
+										"value": "Self.X"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "FloatingG",
+									"sid": 846912484927438,
+									"parameters": {
+										"instance-variable": "orgY",
+										"value": "Self.Y"
+									}
+								},
+								{
+									"id": "set-scale",
+									"objectClass": "FloatingG",
+									"sid": 673498232745887,
+									"parameters": {
+										"scale": "0"
+									}
+								}
+							],
+							"sid": 562669327216939
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "pick-by-evaluate",
+									"objectClass": "System",
+									"sid": 234779233069270,
+									"parameters": {
+										"object": "ArrowPrompt",
+										"expression": "ArrowPrompt.LayerName = \"S1_Game\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-opacity",
+									"objectClass": "ArrowPrompt",
+									"sid": 874335693187748,
+									"parameters": {
+										"opacity": "0"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 966485564645096,
+									"parameters": {
+										"variable": "sceneState",
+										"value": "0"
+									}
+								}
+							],
+							"sid": 927805995115088
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-double-tap",
+							"objectClass": "Touch",
+							"sid": 934520500868501
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "IncrementStars",
+							"sid": 872715003657461
+						}
+					],
+					"sid": 814930741464699,
+					"disabled": true
+				}
+			],
+			"sid": 352564555772122
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Gameplay",
+			"description": "Leaf taps, G reveal flow, and primary Scene 1 interactions.",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-touched-object",
+							"objectClass": "Touch",
+							"sid": 255294296030000,
+							"parameters": {
+								"object": "Leaves_Fake",
+								"type": "start"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 500937360933386,
+							"parameters": {
+								"variable": "sceneState",
+								"comparison": 0,
+								"value": "3"
+							}
+						},
+						{
+							"id": "pick-by-evaluate",
+							"objectClass": "System",
+							"sid": 434582209557650,
+							"parameters": {
+								"object": "ArrowPrompt",
+								"expression": "ArrowPrompt.LayerName = \"S1_Game\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "ArrowPrompt",
+							"sid": 802393347922414
+						},
+						{
+							"id": "destroy",
+							"objectClass": "Vector",
+							"sid": 273476204965057
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "glowGrass",
+							"sid": 543981366479266,
+							"parameters": {
+								"opacity": "0"
+							}
+						},
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 400168668592993,
+							"parameters": {
+								"variable": "leafTappedCount",
+								"value": "1"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 790119760748936,
+							"parameters": {
+								"audio-file": {
+									"path": "Chutki - Green"
+								},
+								"loop": "not-looping",
+								"volume": "0",
+								"stereo-pan": "0",
+								"tag-optional": "\"green\""
+							}
+						},
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 355131709932468,
+							"parameters": {
+								"object-to-create": "ClickVFX",
+								"layer": "\"S1_Game\"",
+								"x": "Touch.X",
+								"y": "Touch.Y",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 197535268819686,
+							"parameters": {
+								"seconds": "Audio.Duration(\"green\")",
+								"use-timescale": true
+							}
+						},
+						{
+							"callFunction": "IncrementStars",
+							"sid": 541112935753765
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 158397998530754,
+							"parameters": {
+								"audio-file": {
+									"path": "FX03 1"
+								},
+								"loop": "not-looping",
+								"volume": "0",
+								"stereo-pan": "0",
+								"tag-optional": "\"\""
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 460333739668094,
+							"parameters": {
+								"seconds": ".8",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "destroy",
+							"objectClass": "ClickVFX",
+							"sid": 986708027215228
+						}
+					],
+					"sid": 803359788111775
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 258190716678125,
+							"parameters": {
+								"variable": "sceneState",
+								"comparison": 0,
+								"value": "5"
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 845474624525903
+						}
+					],
+					"actions": [
+						{
+							"id": "set-layer-visible",
+							"objectClass": "System",
+							"sid": 447972142224124,
+							"parameters": {
+								"layer": "\"S1_BigG\"",
+								"visibility": "visible"
+							}
+						},
+						{
+							"id": "tween-two-properties",
+							"objectClass": "BigLetterG",
+							"sid": 413601335092988,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "size",
+								"end-x": "278.666667",
+								"end-y": "278.666667",
+								"time": "1",
+								"ease": "easeoutback",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "tween-two-properties",
+							"objectClass": "BigLetterG",
+							"sid": 668857770399047,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "position",
+								"end-x": "640",
+								"end-y": "360",
+								"time": "1",
+								"ease": "easeoutback",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 114703821594233,
+							"parameters": {
+								"seconds": ".4",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 267569210878882,
+							"parameters": {
+								"audio-file": {
+									"path": "whoosh 1"
+								},
+								"loop": "not-looping",
+								"volume": "-5",
+								"stereo-pan": "0",
+								"tag-optional": "\"\""
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 419944006064439,
+							"parameters": {
+								"seconds": ".6",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 850908925555977,
+							"parameters": {
+								"audio-file": {
+									"path": "diloge G"
+								},
+								"loop": "not-looping",
+								"volume": "0",
+								"stereo-pan": "0",
+								"tag-optional": "\"tap\""
+							}
+						},
+						{
+							"id": "start-fade",
+							"objectClass": "BigLetterG",
+							"sid": 669892588067702,
+							"behaviorType": "Fade"
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 237222279027174,
+							"parameters": {
+								"seconds": "3",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "destroy",
+							"objectClass": "indumathidialogue1",
+							"sid": 794969020655539
+						},
+						{
+							"id": "set-layer-visible",
+							"objectClass": "System",
+							"sid": 195752611421138,
+							"parameters": {
+								"layer": "\"S1_BigG\"",
+								"visibility": "invisible"
+							}
+						},
+						{
+							"id": "set-layer-visible",
+							"objectClass": "System",
+							"sid": 912801592453715,
+							"parameters": {
+								"layer": "\"S1_FloatingG\"",
+								"visibility": "visible"
+							}
+						}
+					],
+					"sid": 646302876653748,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [],
+							"sid": 918002725767039
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "for-each",
+									"objectClass": "System",
+									"sid": 839185162473390,
+									"parameters": {
+										"object": "FloatingG"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-position",
+									"objectClass": "FloatingG",
+									"sid": 491961267156707,
+									"parameters": {
+										"x": "640",
+										"y": "360"
+									}
+								},
+								{
+									"id": "set-period",
+									"objectClass": "FloatingG",
+									"sid": 719262961215937,
+									"behaviorType": "Sine",
+									"parameters": {
+										"period": "random(1.5,2)"
+									}
+								},
+								{
+									"id": "set-magnitude",
+									"objectClass": "FloatingG",
+									"sid": 928866314408539,
+									"behaviorType": "Sine",
+									"parameters": {
+										"magnitude": "random(12,14)"
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "FloatingG",
+									"sid": 867497969130204,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "scale",
+										"end-x": ".5",
+										"end-y": ".5",
+										"time": "loopindex * .4",
+										"ease": "easeoutback",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "FloatingG",
+									"sid": 906755326306569,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "str(loopindex )",
+										"property": "position",
+										"end-x": "Self.orgX ",
+										"end-y": "Self.orgY",
+										"time": "loopindex * .4",
+										"ease": "easeoutback",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 819527417390623,
+									"parameters": {
+										"seconds": "2",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 489514912093629,
+									"parameters": {
+										"variable": "sceneState",
+										"value": "6"
+									}
+								}
+							],
+							"sid": 988497790021132
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [],
+							"sid": 970029202290382
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-touched-object",
+							"objectClass": "Touch",
+							"sid": 413684381826184,
+							"parameters": {
+								"object": "FloatingG",
+								"type": "start"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 693358748849866,
+							"parameters": {
+								"variable": "sceneState",
+								"comparison": 0,
+								"value": "6"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 572158395684061,
+							"parameters": {
+								"variable": "gPoppedCount",
+								"value": "1"
+							}
+						},
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 209944454113944,
+							"parameters": {
+								"object-to-create": "Pop2",
+								"layer": "\"S1_FX\"",
+								"x": "FloatingG.x",
+								"y": "FloatingG.Y",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "move-to-object",
+							"objectClass": "Pop2",
+							"sid": 261882879336015,
+							"parameters": {
+								"where": "behind",
+								"object": "FloatingG"
+							}
+						},
+						{
+							"id": "start-fade",
+							"objectClass": "FloatingG",
+							"sid": 539885126776245,
+							"behaviorType": "Fade"
+						},
+						{
+							"id": "tween-two-properties",
+							"objectClass": "FloatingG",
+							"sid": 189772123339931,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "scale",
+								"end-x": ".55",
+								"end-y": ".55",
+								"time": "0.08",
+								"ease": "default",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "yes",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "FloatingG",
+							"sid": 321858982113107,
+							"parameters": {
+								"animation": "\"pop\"",
+								"from": "beginning"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 928576961402406,
+							"parameters": {
+								"audio-file": {
+									"path": "g"
+								},
+								"loop": "not-looping",
+								"volume": "0",
+								"stereo-pan": "0",
+								"tag-optional": "\"tap\""
+							}
+						}
+					],
+					"sid": 819427359784936,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 535306339887731,
+									"parameters": {
+										"variable": "gPoppedCount",
+										"comparison": 0,
+										"value": "totalG"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 582442794005227,
+									"parameters": {
+										"seconds": "Audio.Duration(\"tap\")+0.5",
+										"use-timescale": true
+									}
+								},
+								{
+									"callFunction": "IncrementStars",
+									"sid": 875031811068692
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 882739226280890,
+									"parameters": {
+										"seconds": "3.7",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 180446142779725,
+									"parameters": {
+										"variable": "sceneState",
+										"value": "7"
+									}
+								},
+								{
+									"id": "set-layer-visible",
+									"objectClass": "System",
+									"sid": 972822196789768,
+									"parameters": {
+										"layer": "\"S1_FloatingG\"",
+										"visibility": "invisible"
+									}
+								},
+								{
+									"id": "go-to-nextprevious-layout",
+									"objectClass": "System",
+									"sid": 490066142510604,
+									"disabled": true,
+									"parameters": {
+										"which": "next"
+									}
+								}
+							],
+							"sid": 756494127334259
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 149133724213851,
+									"parameters": {
+										"object-to-create": "ClickVFX",
+										"layer": "\"S1_FloatingG\"",
+										"x": "Touch.X",
+										"y": "Touch.Y",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "move-to-object",
+									"objectClass": "ClickVFX",
+									"sid": 741801362678108,
+									"parameters": {
+										"where": "behind",
+										"object": "FloatingG"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 736645446842751,
+									"parameters": {
+										"audio-file": {
+											"path": "FX03 1"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 762857887089638,
+									"parameters": {
+										"seconds": ".8",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "destroy",
+									"objectClass": "ClickVFX",
+									"sid": 471421440529391
+								}
+							],
+							"sid": 165672301232862
+						}
+					]
+				},
+				{
+					"eventType": "script",
+					"language": "javascript",
+					"script": []
+				}
+			],
+			"sid": 321010654194367
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Video And Audio Flow",
+			"description": "Video playback hooks, narration progression, and fullscreen start behavior.",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-playing",
+							"objectClass": "Video",
+							"sid": 238281193746129
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 652956030109296,
+							"parameters": {
+								"variable": "currentScene",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "log",
+							"objectClass": "Browser",
+							"sid": 538360989508631,
+							"parameters": {
+								"type": "log",
+								"message": "Video.PlaybackTime"
+							}
+						}
+					],
+					"sid": 707297772702837,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 634667557833530,
+									"parameters": {
+										"first-value": "Video.PlaybackTime",
+										"comparison": 5,
+										"second-value": "12.320"
+									}
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 169003870275856
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 553550001954280,
+									"parameters": {
+										"variable": "sceneState",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "pick-by-evaluate",
+									"objectClass": "System",
+									"sid": 771721618081279,
+									"parameters": {
+										"object": "ArrowPrompt",
+										"expression": "ArrowPrompt.LayerName = \"S1_Game\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "pause",
+									"objectClass": "Video",
+									"sid": 852910421364685
+								},
+								{
+									"id": "set-opacity",
+									"objectClass": "ArrowPrompt",
+									"sid": 712424087262125,
+									"parameters": {
+										"opacity": "100"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 902529447606739,
+									"parameters": {
+										"variable": "sceneState",
+										"value": "3"
+									}
+								}
+							],
+							"sid": 590178454836179,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [
+										{
+											"id": "stop-animation",
+											"objectClass": "glowGrass",
+											"sid": 958306610419308
+										},
+										{
+											"id": "set-opacity",
+											"objectClass": "glowGrass",
+											"sid": 613982343219146,
+											"parameters": {
+												"opacity": "100"
+											}
+										},
+										{
+											"id": "set-animation",
+											"objectClass": "glowGrass",
+											"sid": 484015771818649,
+											"parameters": {
+												"animation": "\"Animation 2\"",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 125095558219224
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 300270328754696,
+									"parameters": {
+										"first-value": "Video.PlaybackTime",
+										"comparison": 5,
+										"second-value": "32"
+									}
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 835042235514099
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 234183221198261,
+									"parameters": {
+										"variable": "sceneState",
+										"comparison": 0,
+										"value": "4"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "pause",
+									"objectClass": "Video",
+									"sid": 883909592320469
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 342105776799136,
+									"parameters": {
+										"variable": "sceneState",
+										"value": "5"
+									}
+								}
+							],
+							"sid": 958663674048693,
+							"children": [
+								{
+									"eventType": "script",
+									"language": "javascript",
+									"script": [
+										"const obj = runtime.objects.BigLetterG.getFirstInstance();",
+										"",
+										"obj.angle = C3.toRadians(-15);",
+										"",
+										"obj.behaviors.Tween.startTween(",
+										"    \"angle\",",
+										"    C3.toRadians(15),",
+										"    0.4,",
+										"    \"in-out-sine\",",
+										"    {",
+										"        tags: \"dance\",",
+										"        pingPong: true,",
+										"        loop: true",
+										"    }",
+										");"
+									]
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 640303688299288,
+									"parameters": {
+										"first-value": "Video.PlaybackTime",
+										"comparison": 5,
+										"second-value": "32.640"
+									}
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 991326171026403
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 778270525588135,
+									"parameters": {
+										"variable": "sceneState",
+										"comparison": 0,
+										"value": "7"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "pause",
+									"objectClass": "Video",
+									"sid": 771008560043992,
+									"disabled": true
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 370288225912706,
+									"disabled": true,
+									"parameters": {
+										"variable": "sceneState",
+										"value": "5"
+									}
+								},
+								{
+									"callFunction": "IncrementScene",
+									"sid": 715571726467950
+								}
+							],
+							"sid": 859878868657256
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 795913041925087,
+							"parameters": {
+								"variable": "sceneState",
+								"comparison": 0,
+								"value": "4"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 559476460202648,
+							"parameters": {
+								"variable": "currentScene",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 227048041200613
+						}
+					],
+					"actions": [
+						{
+							"id": "play",
+							"objectClass": "Video",
+							"sid": 478820738844103
+						},
+						{
+							"id": "log",
+							"objectClass": "Browser",
+							"sid": 244416331853329,
+							"parameters": {
+								"type": "log",
+								"message": "\"Resume\""
+							}
+						}
+					],
+					"sid": 827569184463434
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 720299425757686,
+							"parameters": {
+								"variable": "sceneState",
+								"comparison": 0,
+								"value": "7"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 659531275772198,
+							"parameters": {
+								"variable": "currentScene",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 638736869480543
+						}
+					],
+					"actions": [
+						{
+							"id": "play",
+							"objectClass": "Video",
+							"sid": 338090697884343
+						},
+						{
+							"id": "log",
+							"objectClass": "Browser",
+							"sid": 976988528923133,
+							"parameters": {
+								"type": "log",
+								"message": "\"Resume\""
+							}
+						}
+					],
+					"sid": 152770276921922
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "has-ended",
+							"objectClass": "Video",
+							"sid": 486012127788706
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 214787935809267
+						}
+					],
+					"actions": [
+						{
+							"id": "log",
+							"objectClass": "Browser",
+							"sid": 888537354944795,
+							"parameters": {
+								"type": "log",
+								"message": "\"Ended\""
+							}
+						}
+					],
+					"sid": 934167229760865,
+					"disabled": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-ended",
+							"objectClass": "Audio",
+							"sid": 107638332641160,
+							"parameters": {
+								"tag": "\"green\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 899753437561360,
+							"parameters": {
+								"seconds": "2.2",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 730069187217453,
+							"parameters": {
+								"variable": "sceneState",
+								"value": "4"
+							}
+						}
+					],
+					"sid": 431974115409989
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-tweens-finished",
+							"objectClass": "FloatingG",
+							"sid": 484892075047978,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"4\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 186958769825859,
+							"parameters": {
+								"audio-file": {
+									"path": "Pop! Letter G! indumathi"
+								},
+								"loop": "not-looping",
+								"volume": "-5",
+								"stereo-pan": "0",
+								"tag-optional": "\"\""
+							}
+						}
+					],
+					"sid": 286459424790664
+				},
+				{
+					"bookmark": true,
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-touched-object",
+							"objectClass": "Touch",
+							"sid": 567371173174248,
+							"parameters": {
+								"object": "startbtn",
+								"type": "start"
+							}
+						},
+						{
+							"id": "is-playing",
+							"objectClass": "Video",
+							"sid": 599155296830972,
+							"isInverted": true
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 653087536576202,
+							"parameters": {
+								"variable": "currentScene",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "request-fullscreen",
+							"objectClass": "Browser",
+							"sid": 862631824648277,
+							"parameters": {
+								"mode": "stretch-letterbox-scale",
+								"navigation-ui": "auto"
+							}
+						},
+						{
+							"id": "set-playback-time",
+							"objectClass": "Video",
+							"sid": 847068212163036,
+							"parameters": {
+								"time": "0"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Video",
+							"sid": 610668495285564
+						},
+						{
+							"id": "set-playback-rate",
+							"objectClass": "Video",
+							"sid": 681416237526129,
+							"disabled": true,
+							"parameters": {
+								"rate": "2"
+							}
+						},
+						{
+							"id": "set-layer-visible",
+							"objectClass": "System",
+							"sid": 307307426864232,
+							"disabled": true,
+							"parameters": {
+								"layer": "\"UI\"",
+								"visibility": "visible"
+							}
+						},
+						{
+							"id": "set-layer-visible",
+							"objectClass": "System",
+							"sid": 353532995558334,
+							"parameters": {
+								"layer": "\"S1_StartUI\"",
+								"visibility": "invisible"
+							}
+						},
+						{
+							"id": "set-layer-interactive",
+							"objectClass": "System",
+							"sid": 244608636654118,
+							"parameters": {
+								"layer": "\"S1_StartUI\"",
+								"interactive": false
+							}
+						},
+						{
+							"id": "set-layer-visible",
+							"objectClass": "System",
+							"sid": 582152933233334,
+							"parameters": {
+								"layer": "\"Loader_BG\"",
+								"visibility": "visible"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "progress",
+							"sid": 406099043382830,
+							"parameters": {
+								"frame-number": "currentStars"
+							}
+						}
+					],
+					"sid": 305083140020146,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "for",
+									"objectClass": "System",
+									"sid": 726263258989305,
+									"parameters": {
+										"name": "\"\"",
+										"start-index": "0",
+										"end-index": "currentStars"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 804886228702591,
+							"disabled": true,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "pick-by-comparison",
+											"objectClass": "System",
+											"sid": 987642550708340,
+											"parameters": {
+												"object": "star2",
+												"expression": "star2.starNumber",
+												"comparison": 0,
+												"value": "loopindex"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-size",
+											"objectClass": "star2",
+											"sid": 913721806822330,
+											"parameters": {
+												"width": "23.506667",
+												"height": "23.506667"
+											}
+										},
+										{
+											"id": "set-opacity",
+											"objectClass": "star2",
+											"sid": 891839633736677,
+											"parameters": {
+												"opacity": "100"
+											}
+										}
+									],
+									"sid": 533343015089700,
+									"disabled": true
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 372898655575048,
+									"parameters": {
+										"seconds": "1.0",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 437782796252803,
+									"parameters": {
+										"audio-file": {
+											"path": "goat sound op2 in bush"
+										},
+										"loop": "not-looping",
+										"volume": "-5",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								}
+							],
+							"sid": 864179433810648
+						},
+						{
+							"eventType": "script",
+							"language": "javascript",
+							"script": [
+								"localStorage.removeItem(\"letterg_checkpoint\");"
+							]
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-touched-object",
+							"objectClass": "Touch",
+							"sid": 728394017263541,
+							"parameters": {
+								"object": "Continue",
+								"type": "start"
+							}
+						},
+						{
+							"id": "is-playing",
+							"objectClass": "Video",
+							"sid": 728394017263542,
+							"isInverted": true
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 728394017263543,
+							"parameters": {
+								"variable": "currentScene",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "request-fullscreen",
+							"objectClass": "Browser",
+							"sid": 728394017263544,
+							"parameters": {
+								"mode": "stretch-letterbox-scale",
+								"navigation-ui": "auto"
+							}
+						},
+						{
+							"id": "set-layer-visible",
+							"objectClass": "System",
+							"sid": 728394017263545,
+							"parameters": {
+								"layer": "\"S1_StartUI\"",
+								"visibility": "invisible"
+							}
+						},
+						{
+							"id": "set-layer-interactive",
+							"objectClass": "System",
+							"sid": 728394017263546,
+							"parameters": {
+								"layer": "\"S1_StartUI\"",
+								"interactive": false
+							}
+						}
+					],
+					"sid": 728394017263548,
+					"children": [
+						{
+							"eventType": "script",
+							"language": "javascript",
+							"script": [
+								"const savedCheckpoint = localStorage.getItem(\"letterg_checkpoint\");",
+								"const sceneNum = savedCheckpoint ? parseInt(savedCheckpoint, 10) : 2;",
+								"",
+								"const sceneConfig = {",
+								"    2: { progress: 2, stars: 1, time: 32.64 },",
+								"    3: { progress: 5, stars: 2, time: 70.320 },",
+								"    4: { progress: 7, stars: 3, time: 111.200 },",
+								"    5: { progress: 8, stars: 3, time: 138.520 },",
+								"    6: { progress: 10, stars: 5, time: 178.360 }",
+								"};",
+								"",
+								"const config = sceneConfig[sceneNum] || sceneConfig[2];",
+								"",
+								"runtime.globalVars.currentScene = sceneNum;",
+								"runtime.globalVars.currentProgress = config.progress;",
+								"runtime.globalVars.currentStars = config.stars;",
+								"runtime.globalVars.ContinueVideoTime = config.time;",
+								"",
+								"// Set the overall progress visual element animation frame to match progress",
+								"const progressInstances = [...runtime.objects.progress.instances()];",
+								"progressInstances.forEach(inst => inst.animationFrame = config.progress);",
+								"",
+								"// Restore star2 instances based on milestone progress",
+								"const STAR_MILESTONES = [2, 5, 7, 9, 10];",
+								"const STAR_RESTING_SIZE = [190.15838, 190.15838];",
+								"const STAR_BOB_SIZE  = [205.15838, 205.15838];",
+								"",
+								"let latestEarnedMilestone = 0;",
+								"for (const m of STAR_MILESTONES) {",
+								"    if (m <= config.progress) {",
+								"        latestEarnedMilestone = m;",
+								"    }",
+								"}",
+								"",
+								"const allStars = runtime.objects.star2.getAllInstances();",
+								"for (const s of allStars) {",
+								"    const starNum = s.instVars.starNumber;",
+								"    if (STAR_MILESTONES.includes(starNum) && starNum <= config.progress) {",
+								"        s.opacity = 100;",
+								"        s.angle = 0;",
+								"        s.setAnimation(\"Finish\");",
+								"        s.animationFrame = 39;",
+								"        s.stopAnimation();",
+								"        s.customTargetSize = STAR_RESTING_SIZE;",
+								"        s.width = STAR_RESTING_SIZE[0];",
+								"        s.height = STAR_RESTING_SIZE[1];",
+								"        ",
+								"        // Stop any active tweens",
+								"        for (const t of s.behaviors.Tween.allTweens()) {",
+								"            t.stop();",
+								"        }",
+								"        ",
+								"        if (starNum === latestEarnedMilestone) {",
+								"            s.behaviors.Tween.startTween(\"size\", STAR_BOB_SIZE, 0.75, \"linear\", {",
+								"                tags: \"bob\",",
+								"                loop: true,",
+								"                pingPong: true,",
+								"                repeatCount: -1",
+								"            });",
+								"        }",
+								"    } else {",
+								"        s.opacity = 0;",
+								"        s.width = 0;",
+								"        s.height = 0;",
+								"        s.angle = 0;",
+								"        s.customTargetSize = [0, 0];",
+								"    }",
+								"}"
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "set-layer-visible",
+									"objectClass": "System",
+									"sid": 728394017263547,
+									"parameters": {
+										"layer": "\"Loader_BG\"",
+										"visibility": "visible"
+									}
+								},
+								{
+									"id": "set-playback-time",
+									"objectClass": "Video",
+									"sid": 728394017263549,
+									"parameters": {
+										"time": "ContinueVideoTime"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Video",
+									"sid": 728394017263550
+								}
+							],
+							"sid": 728394017263552
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-touched-object",
+							"objectClass": "Touch",
+							"sid": 933073707244085,
+							"parameters": {
+								"object": "startbtn",
+								"type": "start"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-playback-time",
+							"objectClass": "Video",
+							"sid": 208801034993880,
+							"parameters": {
+								"time": "0"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Video",
+							"sid": 291126347122235
+						},
+						{
+							"id": "log",
+							"objectClass": "Browser",
+							"sid": 691210314773584,
+							"parameters": {
+								"type": "log",
+								"message": "\"PlayTouch\""
+							}
+						}
+					],
+					"sid": 625917885029113,
+					"disabled": true
+				}
+			],
+			"sid": 553900559013889
+		}
+	],
+	"sid": 997649343401602
+}

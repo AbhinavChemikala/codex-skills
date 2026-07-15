@@ -1,0 +1,3037 @@
+{
+	"name": "ES_Scene6",
+	"events": [
+		{
+			"eventType": "variable",
+			"name": "currentCheckpoint",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 906373534345649
+		},
+		{
+			"eventType": "variable",
+			"name": "currentTracePhase",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 369517900456213
+		},
+		{
+			"eventType": "variable",
+			"name": "requiredTraces",
+			"type": "number",
+			"initialValue": "6",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 430144526340700
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "GlobalSheet"
+		},
+		{
+			"eventType": "variable",
+			"name": "isTracing",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 681897041564478
+		},
+		{
+			"eventType": "variable",
+			"name": "traceCount",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 179444415924288
+		},
+		{
+			"eventType": "variable",
+			"name": "savedCheckpoint",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 105323786235194
+		},
+		{
+			"eventType": "variable",
+			"name": "totalCheckpoints",
+			"type": "number",
+			"initialValue": "17",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 728945019238419
+		},
+		{
+			"eventType": "variable",
+			"name": "scene6State",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 999911282171872
+		},
+		{
+			"eventType": "variable",
+			"name": "canTrace",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 966107068659821
+		},
+		{
+			"eventType": "variable",
+			"name": "currentGX",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 178065130465717
+		},
+		{
+			"eventType": "variable",
+			"name": "guideCheckpoint",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 603171267772332
+		},
+		{
+			"eventType": "variable",
+			"name": "currentGY",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 184444052655402
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Setup",
+			"description": "Scene 6 startup media preparation and initial state.",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 109842555733465
+						}
+					],
+					"actions": [
+						{
+							"id": "set-source-2",
+							"objectClass": "Video",
+							"sid": 258202662173097,
+							"disabled": true,
+							"parameters": {
+								"primary-source": "\"Scene 06_compressed.mp4\"",
+								"primary-format": "mp4-h264",
+								"secondary-source": "\"\"",
+								"secondary-format": "webm-vp9"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 474731262432741,
+							"parameters": {
+								"variable": "scene6State",
+								"value": "0"
+							}
+						},
+						{
+							"callFunction": "StartG",
+							"sid": 800299690026951,
+							"disabled": true
+						}
+					],
+					"sid": 769804908600597,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "pick-by-evaluate",
+									"objectClass": "System",
+									"sid": 234820571029482,
+									"parameters": {
+										"object": "3starProgress",
+										"expression": "3starProgress.LayerName = \"S6_TracingActivity\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation-frame",
+									"objectClass": "3starProgress",
+									"sid": 234820571029483,
+									"parameters": {
+										"frame-number": "0"
+									}
+								}
+							],
+							"sid": 234820571029484
+						}
+					]
+				}
+			],
+			"sid": 667051207258511
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Tracing",
+			"description": "Checkpoint tracing start, progress, reset, and phase-completion behavior.",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-touching-object",
+							"objectClass": "Touch",
+							"sid": 444096085328918,
+							"parameters": {
+								"object": "Checkpoint"
+							}
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 139975619286835,
+							"parameters": {
+								"variable": "isTracing"
+							},
+							"isInverted": true
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 678782438238008,
+							"parameters": {
+								"variable": "scene6State",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 138598247370813,
+							"parameters": {
+								"variable": "canTrace"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 935720332652274,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "Checkpoint",
+									"sid": 900294865777613,
+									"parameters": {
+										"instance-variable": "index",
+										"comparison": 0,
+										"value": "currentCheckpoint"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 130258964410568,
+									"parameters": {
+										"variable": "isTracing",
+										"value": "true"
+									}
+								},
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 143129259380192,
+									"parameters": {
+										"object-to-create": "TouchDot",
+										"layer": "\"S6_TracingActivity\"",
+										"x": "Checkpoint.X",
+										"y": "Checkpoint.Y",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 298115804429914,
+									"parameters": {
+										"object-to-create": "Sprite",
+										"layer": "\"S6_TracingActivity\"",
+										"x": "currentGX",
+										"y": "currentGY",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-size",
+									"objectClass": "Sprite",
+									"sid": 734320011042457,
+									"parameters": {
+										"width": "682.666667",
+										"height": "682.666667"
+									}
+								},
+								{
+									"id": "set-animation",
+									"objectClass": "Sprite",
+									"sid": 211231981265183,
+									"parameters": {
+										"animation": "(currentTracePhase= 0 ? \"Big\" : \"Small\")",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "log",
+									"objectClass": "Browser",
+									"sid": 266338061400286,
+									"parameters": {
+										"type": "log",
+										"message": "(currentTracePhase= 0 ? \"Big\" : \"Small\")"
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "Sprite",
+									"sid": 268989855981468,
+									"parameters": {
+										"frame-number": "Checkpoint.index"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "TouchDot",
+									"sid": 327254635757117,
+									"parameters": {
+										"instance-variable": "index",
+										"value": "1"
+									}
+								},
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 847116877485288,
+									"parameters": {
+										"variable": "currentCheckpoint",
+										"value": "1"
+									}
+								}
+							],
+							"sid": 861529416697937,
+							"children": [
+								{
+									"eventType": "script",
+									"language": "javascript",
+									"script": [
+										"StopGuideHand(runtime)"
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [],
+									"sid": 893003987330139
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 198812873314070
+								}
+							],
+							"actions": [],
+							"sid": 968320277814434,
+							"disabled": true,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "Checkpoint",
+											"sid": 315330858696804,
+											"parameters": {
+												"instance-variable": "index",
+												"comparison": 0,
+												"value": "8"
+											}
+										},
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 213221184111244,
+											"parameters": {
+												"variable": "savedCheckpoint",
+												"comparison": 0,
+												"value": "7"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "log",
+											"objectClass": "Browser",
+											"sid": 906014113086883,
+											"parameters": {
+												"type": "log",
+												"message": "\"GSaveAgain\""
+											}
+										},
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 461888767773156,
+											"parameters": {
+												"object-to-create": "TouchDot",
+												"layer": "\"S6_TracingActivity\"",
+												"x": "Checkpoint.X",
+												"y": "Checkpoint.Y",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 734787066805976,
+											"parameters": {
+												"object-to-create": "Sprite",
+												"layer": "\"S6_TracingActivity\"",
+												"x": "currentGX",
+												"y": "currentGY",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "set-size",
+											"objectClass": "Sprite",
+											"sid": 640374970165156,
+											"parameters": {
+												"width": "682.666667",
+												"height": "682.666667"
+											}
+										},
+										{
+											"id": "set-animation",
+											"objectClass": "Sprite",
+											"sid": 842381021579989,
+											"parameters": {
+												"animation": "(currentTracePhase= 0 ? \"Big\" : \"Small\")",
+												"from": "beginning"
+											}
+										},
+										{
+											"id": "log",
+											"objectClass": "Browser",
+											"sid": 345097060400391,
+											"parameters": {
+												"type": "log",
+												"message": "(currentTracePhase= 0 ? \"Big\" : \"Small\")"
+											}
+										},
+										{
+											"id": "set-animation-frame",
+											"objectClass": "Sprite",
+											"sid": 467778953332179,
+											"parameters": {
+												"frame-number": "Checkpoint.index"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "TouchDot",
+											"sid": 776529089296321,
+											"parameters": {
+												"instance-variable": "index",
+												"value": "1"
+											}
+										},
+										{
+											"id": "add-to-eventvar",
+											"objectClass": "System",
+											"sid": 722891189992686,
+											"parameters": {
+												"variable": "currentCheckpoint",
+												"value": "1"
+											}
+										},
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 647330538831344,
+											"parameters": {
+												"variable": "isTracing",
+												"value": "true"
+											}
+										}
+									],
+									"sid": 188780035219781
+								},
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [],
+									"sid": 377042323490462
+								}
+							]
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-touching-object",
+							"objectClass": "Touch",
+							"sid": 144409955397622,
+							"parameters": {
+								"object": "Checkpoint"
+							}
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 287293880193761,
+							"parameters": {
+								"variable": "isTracing"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 863231174446534,
+							"parameters": {
+								"variable": "currentCheckpoint",
+								"comparison": 0,
+								"value": "Checkpoint.index"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 785056256642908,
+							"parameters": {
+								"variable": "scene6State",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 486189091230645,
+							"parameters": {
+								"variable": "canTrace"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 758022400817471,
+							"parameters": {
+								"object-to-create": "TouchDot",
+								"layer": "\"S6_TracingActivity\"",
+								"x": "Checkpoint.X",
+								"y": "Checkpoint.Y",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 111849345465212,
+							"parameters": {
+								"object-to-create": "Sprite",
+								"layer": "\"S6_TracingActivity\"",
+								"x": "currentGX",
+								"y": "currentGY",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-size",
+							"objectClass": "Sprite",
+							"sid": 386224408578204,
+							"parameters": {
+								"width": "682.666667",
+								"height": "682.666667"
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "Sprite",
+							"sid": 681863609713911,
+							"parameters": {
+								"animation": "(currentTracePhase= 0 ? \"Big\" : \"Small\")",
+								"from": "beginning"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "Sprite",
+							"sid": 718283780272331,
+							"parameters": {
+								"frame-number": "Checkpoint.index"
+							}
+						},
+						{
+							"id": "log",
+							"objectClass": "Browser",
+							"sid": 148039026441212,
+							"parameters": {
+								"type": "log",
+								"message": "(currentTracePhase= 0 ? \"Big\" : \"Small\")"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "TouchDot",
+							"sid": 940579781880022,
+							"parameters": {
+								"instance-variable": "index",
+								"value": "1"
+							}
+						}
+					],
+					"sid": 374316855912610,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "Checkpoint",
+									"sid": 718510598572419,
+									"parameters": {
+										"instance-variable": "isSavePoint"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "Checkpoint",
+									"sid": 839453634605188,
+									"parameters": {
+										"instance-variable": "index",
+										"comparison": 0,
+										"value": "7"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 425603250678160,
+									"parameters": {
+										"variable": "savedCheckpoint",
+										"value": "7"
+									}
+								}
+							],
+							"sid": 962351164773920
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 574551549211932,
+									"parameters": {
+										"variable": "currentCheckpoint",
+										"value": "1"
+									}
+								}
+							],
+							"sid": 622686112852856
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-any-touch-end",
+							"objectClass": "Touch",
+							"sid": 863408924222954
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 452291635292040,
+							"parameters": {
+								"variable": "scene6State",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "pick-by-evaluate",
+							"objectClass": "System",
+							"sid": 234820571029481,
+							"parameters": {
+								"object": "3starProgress",
+								"expression": "3starProgress.LayerName = \"S6_TracingActivity\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 722778044002494,
+							"parameters": {
+								"variable": "isTracing",
+								"value": "false"
+							}
+						}
+					],
+					"sid": 550942255728916,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 446000888439686,
+									"parameters": {
+										"variable": "currentCheckpoint",
+										"comparison": 0,
+										"value": "totalCheckpoints"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 388017599731715,
+									"parameters": {
+										"variable": "traceCount",
+										"value": "1"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 865115174365648,
+									"parameters": {
+										"audio-file": {
+											"path": "diloge G"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 292607974775945,
+									"parameters": {
+										"variable": "savedCheckpoint",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "3starProgress",
+									"sid": 234820571029485,
+									"parameters": {
+										"frame-number": "(currentTracePhase = 0 ? traceCount : traceCount - 3)"
+									}
+								}
+							],
+							"sid": 856799854601609,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 199464378296925,
+											"parameters": {
+												"variable": "currentTracePhase",
+												"comparison": 0,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-layer-visible",
+											"objectClass": "System",
+											"sid": 985116492408507,
+											"disabled": true,
+											"parameters": {
+												"layer": "\"TracingActivity\"",
+												"visibility": "invisible"
+											}
+										},
+										{
+											"id": "log",
+											"objectClass": "Browser",
+											"sid": 546937725668750,
+											"parameters": {
+												"type": "log",
+												"message": "\"Trace 1 Done\""
+											}
+										}
+									],
+									"sid": 555786936580284,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-eventvar",
+													"objectClass": "System",
+													"sid": 827878425095089,
+													"parameters": {
+														"variable": "traceCount",
+														"comparison": 0,
+														"value": "3"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 592276629032015,
+													"parameters": {
+														"variable": "currentTracePhase",
+														"value": "1"
+													}
+												}
+											],
+											"sid": 534991959561394,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "for-each",
+															"objectClass": "System",
+															"sid": 533245782170236,
+															"parameters": {
+																"object": "TouchDot"
+															}
+														},
+														{
+															"id": "compare-instance-variable",
+															"objectClass": "TouchDot",
+															"sid": 114038857298360,
+															"parameters": {
+																"instance-variable": "index",
+																"comparison": 0,
+																"value": "1"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "destroy",
+															"objectClass": "TouchDot",
+															"sid": 541469609043669
+														},
+														{
+															"id": "destroy",
+															"objectClass": "Sprite",
+															"sid": 883038186674613
+														}
+													],
+													"sid": 650763664481543
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "pick-by-comparison",
+															"objectClass": "System",
+															"sid": 236043472036215,
+															"parameters": {
+																"object": "G",
+																"expression": "G.AnimationFrame",
+																"comparison": 0,
+																"value": "1"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "log",
+															"objectClass": "Browser",
+															"sid": 542209004353855,
+															"parameters": {
+																"type": "log",
+																"message": "\"Trace 2 G Coming\""
+															}
+														},
+														{
+															"id": "tween-one-property",
+															"objectClass": "G",
+															"sid": 987680538073249,
+															"behaviorType": "Tween",
+															"parameters": {
+																"tags": "\"\"",
+																"property": "offsetY",
+																"end-value": "390.666667",
+																"time": "2",
+																"ease": "easeinoutsine",
+																"destroy-on-complete": "no",
+																"loop": "no",
+																"ping-pong": "no",
+																"repeat-count": "1"
+															}
+														},
+														{
+															"id": "wait",
+															"objectClass": "System",
+															"sid": 206954121252128,
+															"parameters": {
+																"seconds": "2",
+																"use-timescale": true
+															}
+														},
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 441870510810461,
+															"disabled": true,
+															"parameters": {
+																"variable": "scene6State",
+																"value": "1"
+															}
+														},
+														{
+															"id": "set-boolean-eventvar",
+															"objectClass": "System",
+															"sid": 635483322270244,
+															"parameters": {
+																"variable": "canTrace",
+																"value": "true"
+															}
+														},
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 239364171349892,
+															"parameters": {
+																"variable": "totalCheckpoints",
+																"value": "17"
+															}
+														}
+													],
+													"sid": 895595840058190,
+													"children": [
+														{
+															"eventType": "script",
+															"language": "javascript",
+															"script": [
+																"MoveGuideHand(runtime, 1, 17);",
+																"DebugSnapHand(runtime, 1);"
+															]
+														},
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "pick-by-evaluate",
+																	"objectClass": "System",
+																	"sid": 234820571029486,
+																	"parameters": {
+																		"object": "3starProgress",
+																		"expression": "3starProgress.LayerName = \"S6_TracingActivity\""
+																	}
+																}
+															],
+															"actions": [
+																{
+																	"id": "set-animation-frame",
+																	"objectClass": "3starProgress",
+																	"sid": 234820571029487,
+																	"parameters": {
+																		"frame-number": "0"
+																	}
+																}
+															],
+															"sid": 234820571029488
+														}
+													]
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "pick-by-comparison",
+															"objectClass": "System",
+															"sid": 312981407799746,
+															"parameters": {
+																"object": "G",
+																"expression": "G.AnimationFrame",
+																"comparison": 0,
+																"value": "0"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "log",
+															"objectClass": "Browser",
+															"sid": 411787696351208,
+															"parameters": {
+																"type": "log",
+																"message": "\"Trace 1 G Destroy\""
+															}
+														},
+														{
+															"id": "set-boolean-eventvar",
+															"objectClass": "System",
+															"sid": 370888331660659,
+															"parameters": {
+																"variable": "canTrace",
+																"value": "false"
+															}
+														},
+														{
+															"id": "tween-two-properties",
+															"objectClass": "G",
+															"sid": 239541461143994,
+															"behaviorType": "Tween",
+															"parameters": {
+																"tags": "\"\"",
+																"property": "scale",
+																"end-x": "0.8",
+																"end-y": "0.8",
+																"time": ".1",
+																"ease": "easeoutback",
+																"destroy-on-complete": "no",
+																"loop": "no",
+																"ping-pong": "no",
+																"repeat-count": "1"
+															}
+														},
+														{
+															"id": "wait",
+															"objectClass": "System",
+															"sid": 333195941319435,
+															"parameters": {
+																"seconds": ".1",
+																"use-timescale": true
+															}
+														},
+														{
+															"id": "tween-two-properties",
+															"objectClass": "G",
+															"sid": 273329960077738,
+															"behaviorType": "Tween",
+															"parameters": {
+																"tags": "\"\"",
+																"property": "scale",
+																"end-x": "0",
+																"end-y": "0",
+																"time": ".1",
+																"ease": "noease",
+																"destroy-on-complete": "no",
+																"loop": "no",
+																"ping-pong": "no",
+																"repeat-count": "1"
+															}
+														},
+														{
+															"id": "reset-eventvar",
+															"objectClass": "System",
+															"sid": 979890328231006,
+															"parameters": {
+																"variable": "currentCheckpoint"
+															}
+														}
+													],
+													"sid": 629005962091821,
+													"children": [
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "pick-by-comparison",
+																	"objectClass": "System",
+																	"sid": 309038162833581,
+																	"parameters": {
+																		"object": "Checkpoint",
+																		"expression": "Checkpoint.index",
+																		"comparison": 0,
+																		"value": "0"
+																	}
+																},
+																{
+																	"id": "pick-by-comparison",
+																	"objectClass": "System",
+																	"sid": 528323066527858,
+																	"parameters": {
+																		"object": "Checkpoint",
+																		"expression": "Checkpoint.traceCount",
+																		"comparison": 0,
+																		"value": "1"
+																	}
+																}
+															],
+															"actions": [
+																{
+																	"id": "set-position-to-another-object",
+																	"objectClass": "HandSprite",
+																	"sid": 280298046218276,
+																	"parameters": {
+																		"object": "Checkpoint",
+																		"image-point-optional": "0"
+																	}
+																}
+															],
+															"sid": 861445273870716,
+															"disabled": true
+														}
+													]
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "else",
+													"objectClass": "System",
+													"sid": 876195082533460
+												}
+											],
+											"actions": [],
+											"sid": 833001437706760,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "for-each",
+															"objectClass": "System",
+															"sid": 933807340465622,
+															"parameters": {
+																"object": "TouchDot"
+															}
+														},
+														{
+															"id": "compare-instance-variable",
+															"objectClass": "TouchDot",
+															"sid": 431997147902436,
+															"parameters": {
+																"instance-variable": "index",
+																"comparison": 0,
+																"value": "1"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "destroy",
+															"objectClass": "TouchDot",
+															"sid": 683956691522924
+														},
+														{
+															"id": "destroy",
+															"objectClass": "Sprite",
+															"sid": 757131825064421
+														},
+														{
+															"id": "reset-eventvar",
+															"objectClass": "System",
+															"sid": 525866374170658,
+															"parameters": {
+																"variable": "currentCheckpoint"
+															}
+														}
+													],
+													"sid": 758535452172522,
+													"disabled": true
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "pick-by-comparison",
+															"objectClass": "System",
+															"sid": 486613316265349,
+															"parameters": {
+																"object": "G",
+																"expression": "G.AnimationFrame",
+																"comparison": 0,
+																"value": "0"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "wait",
+															"objectClass": "System",
+															"sid": 912177351752462,
+															"disabled": true,
+															"parameters": {
+																"seconds": ".1",
+																"use-timescale": true
+															}
+														},
+														{
+															"id": "tween-two-properties",
+															"objectClass": "G",
+															"sid": 829662708250463,
+															"behaviorType": "Tween",
+															"parameters": {
+																"tags": "\"\"",
+																"property": "scale",
+																"end-x": "0.8",
+																"end-y": "0.8",
+																"time": ".1",
+																"ease": "easeoutback",
+																"destroy-on-complete": "no",
+																"loop": "no",
+																"ping-pong": "no",
+																"repeat-count": "1"
+															}
+														},
+														{
+															"id": "tween-two-properties",
+															"objectClass": "Sprite",
+															"sid": 501249814806659,
+															"behaviorType": "Tween",
+															"parameters": {
+																"tags": "\"\"",
+																"property": "scale",
+																"end-x": "0.8",
+																"end-y": "0.8",
+																"time": ".1",
+																"ease": "easeoutback",
+																"destroy-on-complete": "no",
+																"loop": "no",
+																"ping-pong": "no",
+																"repeat-count": "1"
+															}
+														},
+														{
+															"id": "wait",
+															"objectClass": "System",
+															"sid": 111901286529481,
+															"parameters": {
+																"seconds": ".1",
+																"use-timescale": true
+															}
+														},
+														{
+															"id": "tween-two-properties",
+															"objectClass": "G",
+															"sid": 745238261370654,
+															"behaviorType": "Tween",
+															"parameters": {
+																"tags": "\"\"",
+																"property": "scale",
+																"end-x": "0.666667",
+																"end-y": "0.666667",
+																"time": ".1",
+																"ease": "noease",
+																"destroy-on-complete": "no",
+																"loop": "no",
+																"ping-pong": "no",
+																"repeat-count": "1"
+															}
+														},
+														{
+															"id": "tween-two-properties",
+															"objectClass": "Sprite",
+															"sid": 547833591171480,
+															"behaviorType": "Tween",
+															"parameters": {
+																"tags": "\"\"",
+																"property": "scale",
+																"end-x": "0.666667",
+																"end-y": "0.666667",
+																"time": ".1",
+																"ease": "noease",
+																"destroy-on-complete": "no",
+																"loop": "no",
+																"ping-pong": "no",
+																"repeat-count": "1"
+															}
+														},
+														{
+															"id": "wait",
+															"objectClass": "System",
+															"sid": 836361186165846,
+															"parameters": {
+																"seconds": ".1",
+																"use-timescale": true
+															}
+														}
+													],
+													"sid": 694069800245745,
+													"children": [
+														{
+															"eventType": "block",
+															"conditions": [],
+															"actions": [],
+															"sid": 218388716425891
+														},
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "for-each",
+																	"objectClass": "System",
+																	"sid": 233342246113141,
+																	"parameters": {
+																		"object": "TouchDot"
+																	}
+																},
+																{
+																	"id": "compare-instance-variable",
+																	"objectClass": "TouchDot",
+																	"sid": 408675937158833,
+																	"parameters": {
+																		"instance-variable": "index",
+																		"comparison": 0,
+																		"value": "1"
+																	}
+																}
+															],
+															"actions": [
+																{
+																	"id": "destroy",
+																	"objectClass": "TouchDot",
+																	"sid": 602856587517420
+																},
+																{
+																	"id": "destroy",
+																	"objectClass": "Sprite",
+																	"sid": 394835946247779
+																},
+																{
+																	"id": "reset-eventvar",
+																	"objectClass": "System",
+																	"sid": 550923594418662,
+																	"parameters": {
+																		"variable": "currentCheckpoint"
+																	}
+																}
+															],
+															"sid": 757037795391637
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 249230116482348,
+											"parameters": {
+												"variable": "currentTracePhase",
+												"comparison": 0,
+												"value": "1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-layer-visible",
+											"objectClass": "System",
+											"sid": 330673170959301,
+											"disabled": true,
+											"parameters": {
+												"layer": "\"TracingActivity\"",
+												"visibility": "invisible"
+											}
+										}
+									],
+									"sid": 786965473762911,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-eventvar",
+													"objectClass": "System",
+													"sid": 866223825549678,
+													"parameters": {
+														"variable": "traceCount",
+														"comparison": 0,
+														"value": "6"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "log",
+													"objectClass": "Browser",
+													"sid": 130767870432803,
+													"parameters": {
+														"type": "log",
+														"message": "\"Trace 2 Done\""
+													}
+												}
+											],
+											"sid": 421302913092779,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "for-each",
+															"objectClass": "System",
+															"sid": 807031935020266,
+															"parameters": {
+																"object": "TouchDot"
+															}
+														},
+														{
+															"id": "compare-instance-variable",
+															"objectClass": "TouchDot",
+															"sid": 303587339773592,
+															"parameters": {
+																"instance-variable": "index",
+																"comparison": 0,
+																"value": "1"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "destroy",
+															"objectClass": "TouchDot",
+															"sid": 223113879451969
+														},
+														{
+															"id": "destroy",
+															"objectClass": "Sprite",
+															"sid": 100381808460022
+														}
+													],
+													"sid": 352020869968908
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "pick-by-comparison",
+															"objectClass": "System",
+															"sid": 257002571921678,
+															"parameters": {
+																"object": "G",
+																"expression": "G.AnimationFrame",
+																"comparison": 0,
+																"value": "1"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "tween-two-properties",
+															"objectClass": "G",
+															"sid": 747908928731127,
+															"behaviorType": "Tween",
+															"parameters": {
+																"tags": "\"\"",
+																"property": "scale",
+																"end-x": "0.8",
+																"end-y": "0.8",
+																"time": ".1",
+																"ease": "easeoutback",
+																"destroy-on-complete": "no",
+																"loop": "no",
+																"ping-pong": "no",
+																"repeat-count": "1"
+															}
+														},
+														{
+															"id": "wait",
+															"objectClass": "System",
+															"sid": 678864239915868,
+															"parameters": {
+																"seconds": ".1",
+																"use-timescale": true
+															}
+														},
+														{
+															"id": "tween-two-properties",
+															"objectClass": "G",
+															"sid": 420472779152361,
+															"behaviorType": "Tween",
+															"parameters": {
+																"tags": "\"\"",
+																"property": "scale",
+																"end-x": "0",
+																"end-y": "0",
+																"time": ".1",
+																"ease": "noease",
+																"destroy-on-complete": "no",
+																"loop": "no",
+																"ping-pong": "no",
+																"repeat-count": "1"
+															}
+														},
+														{
+															"id": "wait",
+															"objectClass": "System",
+															"sid": 287551205986435,
+															"parameters": {
+																"seconds": ".1",
+																"use-timescale": true
+															}
+														},
+														{
+															"id": "wait",
+															"objectClass": "System",
+															"sid": 682288764277338,
+															"disabled": true,
+															"parameters": {
+																"seconds": "1.0",
+																"use-timescale": true
+															}
+														}
+													],
+													"sid": 356086951967190
+												},
+												{
+													"eventType": "block",
+													"conditions": [],
+													"actions": [
+														{
+															"callFunction": "IncrementStars",
+															"sid": 266096844353866
+														},
+														{
+															"id": "wait",
+															"objectClass": "System",
+															"sid": 873368341296416,
+															"parameters": {
+																"seconds": "3.7",
+																"use-timescale": true
+															}
+														},
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 300527073844759,
+															"parameters": {
+																"variable": "scene6State",
+																"value": "2"
+															}
+														},
+														{
+															"id": "set-layer-visible",
+															"objectClass": "System",
+															"sid": 245742903620115,
+															"parameters": {
+																"layer": "\"S6_TracingActivity\"",
+																"visibility": "invisible"
+															}
+														},
+														{
+															"id": "play",
+															"objectClass": "Video",
+															"sid": 316648372487442
+														},
+														{
+															"id": "log",
+															"objectClass": "Browser",
+															"sid": 971705503800500,
+															"parameters": {
+																"type": "log",
+																"message": "\"VideoResume\""
+															}
+														}
+													],
+													"sid": 942056580350745
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "else",
+													"objectClass": "System",
+													"sid": 144522076446995
+												}
+											],
+											"actions": [],
+											"sid": 587249558405927,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "for-each",
+															"objectClass": "System",
+															"sid": 568032728091770,
+															"parameters": {
+																"object": "TouchDot"
+															}
+														},
+														{
+															"id": "compare-instance-variable",
+															"objectClass": "TouchDot",
+															"sid": 194820656056358,
+															"parameters": {
+																"instance-variable": "index",
+																"comparison": 0,
+																"value": "1"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "destroy",
+															"objectClass": "TouchDot",
+															"sid": 901978580435569
+														},
+														{
+															"id": "destroy",
+															"objectClass": "Sprite",
+															"sid": 683399299013141
+														},
+														{
+															"id": "reset-eventvar",
+															"objectClass": "System",
+															"sid": 897872857096391,
+															"parameters": {
+																"variable": "currentCheckpoint"
+															}
+														}
+													],
+													"sid": 695799904735591,
+													"disabled": true
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "pick-by-comparison",
+															"objectClass": "System",
+															"sid": 619367476349366,
+															"parameters": {
+																"object": "G",
+																"expression": "G.AnimationFrame",
+																"comparison": 0,
+																"value": "1"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "tween-two-properties",
+															"objectClass": "G",
+															"sid": 948772342947262,
+															"behaviorType": "Tween",
+															"parameters": {
+																"tags": "\"\"",
+																"property": "scale",
+																"end-x": "0.8",
+																"end-y": "0.8",
+																"time": ".1",
+																"ease": "easeoutback",
+																"destroy-on-complete": "no",
+																"loop": "no",
+																"ping-pong": "no",
+																"repeat-count": "1"
+															}
+														},
+														{
+															"id": "tween-two-properties",
+															"objectClass": "Sprite",
+															"sid": 981632495434819,
+															"behaviorType": "Tween",
+															"parameters": {
+																"tags": "\"\"",
+																"property": "scale",
+																"end-x": "0.8",
+																"end-y": "0.8",
+																"time": ".1",
+																"ease": "easeoutback",
+																"destroy-on-complete": "no",
+																"loop": "no",
+																"ping-pong": "no",
+																"repeat-count": "1"
+															}
+														},
+														{
+															"id": "wait",
+															"objectClass": "System",
+															"sid": 529320513419528,
+															"parameters": {
+																"seconds": ".1",
+																"use-timescale": true
+															}
+														},
+														{
+															"id": "tween-two-properties",
+															"objectClass": "G",
+															"sid": 173635155716166,
+															"behaviorType": "Tween",
+															"parameters": {
+																"tags": "\"\"",
+																"property": "scale",
+																"end-x": "0.666667",
+																"end-y": "0.666667",
+																"time": ".1",
+																"ease": "noease",
+																"destroy-on-complete": "no",
+																"loop": "no",
+																"ping-pong": "no",
+																"repeat-count": "1"
+															}
+														},
+														{
+															"id": "tween-two-properties",
+															"objectClass": "Sprite",
+															"sid": 242775305783493,
+															"behaviorType": "Tween",
+															"parameters": {
+																"tags": "\"\"",
+																"property": "scale",
+																"end-x": "0.666667",
+																"end-y": "0.666667",
+																"time": ".1",
+																"ease": "noease",
+																"destroy-on-complete": "no",
+																"loop": "no",
+																"ping-pong": "no",
+																"repeat-count": "1"
+															}
+														},
+														{
+															"id": "wait",
+															"objectClass": "System",
+															"sid": 681238545703033,
+															"parameters": {
+																"seconds": ".1",
+																"use-timescale": true
+															}
+														}
+													],
+													"sid": 236005966462334,
+													"children": [
+														{
+															"eventType": "block",
+															"conditions": [],
+															"actions": [],
+															"sid": 847080724501774
+														},
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "for-each",
+																	"objectClass": "System",
+																	"sid": 660736911808479,
+																	"parameters": {
+																		"object": "TouchDot"
+																	}
+																},
+																{
+																	"id": "compare-instance-variable",
+																	"objectClass": "TouchDot",
+																	"sid": 952720730681414,
+																	"parameters": {
+																		"instance-variable": "index",
+																		"comparison": 0,
+																		"value": "1"
+																	}
+																}
+															],
+															"actions": [
+																{
+																	"id": "destroy",
+																	"objectClass": "TouchDot",
+																	"sid": 937809954788230
+																},
+																{
+																	"id": "destroy",
+																	"objectClass": "Sprite",
+																	"sid": 562390520971138
+																},
+																{
+																	"id": "reset-eventvar",
+																	"objectClass": "System",
+																	"sid": 999149931977731,
+																	"parameters": {
+																		"variable": "currentCheckpoint"
+																	}
+																}
+															],
+															"sid": 950163844214009
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 516720462745116
+								}
+							],
+							"actions": [],
+							"sid": 659111928470625,
+							"disabled": true,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "for-each",
+											"objectClass": "System",
+											"sid": 803192287059730,
+											"parameters": {
+												"object": "Sprite"
+											}
+										},
+										{
+											"id": "compare-animation-frame",
+											"objectClass": "Sprite",
+											"sid": 293179611434570,
+											"parameters": {
+												"comparison": 4,
+												"number": "savedCheckpoint"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "destroy",
+											"objectClass": "Sprite",
+											"sid": 177311838148499
+										}
+									],
+									"sid": 640049708185980
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "pick-by-comparison",
+											"objectClass": "System",
+											"sid": 611152939343566,
+											"parameters": {
+												"object": "Sprite",
+												"expression": "Sprite.AnimationFrame",
+												"comparison": 0,
+												"value": "0"
+											}
+										},
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 854299514218815,
+											"parameters": {
+												"variable": "savedCheckpoint",
+												"comparison": 0,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "destroy",
+											"objectClass": "Sprite",
+											"sid": 734732623700933
+										}
+									],
+									"sid": 717516309559177
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "for-each",
+											"objectClass": "System",
+											"sid": 670963589799338,
+											"parameters": {
+												"object": "TouchDot"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "TouchDot",
+											"sid": 485067487891883,
+											"parameters": {
+												"instance-variable": "index",
+												"comparison": 0,
+												"value": "1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "destroy",
+											"objectClass": "TouchDot",
+											"sid": 789751989409696
+										}
+									],
+									"sid": 270020044779079,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [],
+											"actions": [],
+											"sid": 259918362419065
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 533943352861063,
+											"parameters": {
+												"variable": "currentCheckpoint",
+												"value": "savedCheckpoint"
+											}
+										}
+									],
+									"sid": 892689515109944
+								}
+							]
+						}
+					]
+				}
+			],
+			"sid": 430456295424992
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Read Activity Transition",
+			"description": "Read/reward sequence after tracing is complete.",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 761744052233351,
+							"parameters": {
+								"variable": "scene6State",
+								"comparison": 0,
+								"value": "3"
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 524649556953187
+						}
+					],
+					"actions": [
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 203524890643517,
+							"parameters": {
+								"seconds": "1.8",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "tween-two-properties",
+							"objectClass": "gugu",
+							"sid": 985401333245360,
+							"disabled": true,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "scale",
+								"end-x": ".48",
+								"end-y": ".48",
+								"time": ".1",
+								"ease": "easeoutback",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 729537912196762,
+							"disabled": true,
+							"parameters": {
+								"seconds": ".1",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "tween-two-properties",
+							"objectClass": "gugu",
+							"sid": 973460077478000,
+							"disabled": true,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "scale",
+								"end-x": "0.4",
+								"end-y": "0.4",
+								"time": ".1",
+								"ease": "noease",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"callFunction": "AnimateCard",
+							"sid": 312534987634836,
+							"parameters": [
+								"44"
+							]
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 493781547136415,
+							"parameters": {
+								"seconds": "3",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "tween-two-properties",
+							"objectClass": "Ellipse",
+							"sid": 298345120657492,
+							"disabled": true,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "scale",
+								"end-x": "0.333333",
+								"end-y": "0.333333",
+								"time": ".1",
+								"ease": "easeoutback",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 772024384769899,
+							"disabled": true,
+							"parameters": {
+								"seconds": ".1",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "tween-two-properties",
+							"objectClass": "Ellipse",
+							"sid": 281367392861175,
+							"disabled": true,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "scale",
+								"end-x": "0.266667",
+								"end-y": "0.266667",
+								"time": ".1",
+								"ease": "noease",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"callFunction": "AnimateCard",
+							"sid": 528000655713082,
+							"parameters": [
+								"45"
+							]
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 972040612081195,
+							"parameters": {
+								"seconds": "3.5",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "tween-two-properties",
+							"objectClass": "image2",
+							"sid": 616245590639460,
+							"disabled": true,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "scale",
+								"end-x": "0.266667",
+								"end-y": "0.266667",
+								"time": ".1",
+								"ease": "easeoutback",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 518413685043546,
+							"disabled": true,
+							"parameters": {
+								"seconds": ".1",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "tween-two-properties",
+							"objectClass": "image2",
+							"sid": 611884763800449,
+							"disabled": true,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "scale",
+								"end-x": "0.2",
+								"end-y": "0.2",
+								"time": ".1",
+								"ease": "noease",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"callFunction": "AnimateCard",
+							"sid": 158835047752807,
+							"parameters": [
+								"51"
+							]
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 275222614100121,
+							"parameters": {
+								"seconds": "3",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "tween-two-properties",
+							"objectClass": "image3",
+							"sid": 320822927922203,
+							"disabled": true,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "scale",
+								"end-x": "0.333333",
+								"end-y": "0.333333",
+								"time": ".1",
+								"ease": "easeoutback",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 961041714704117,
+							"disabled": true,
+							"parameters": {
+								"seconds": ".1",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "tween-two-properties",
+							"objectClass": "image3",
+							"sid": 702214323239070,
+							"disabled": true,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "scale",
+								"end-x": "0.266667",
+								"end-y": "0.266667",
+								"time": ".1",
+								"ease": "noease",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"callFunction": "AnimateCard",
+							"sid": 896418053489236,
+							"parameters": [
+								"53"
+							]
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 606117788030135,
+							"parameters": {
+								"seconds": "3",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "tween-two-properties",
+							"objectClass": "Rectangle7",
+							"sid": 556024163887177,
+							"disabled": true,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "scale",
+								"end-x": "0.333333",
+								"end-y": "0.333333",
+								"time": ".1",
+								"ease": "easeoutback",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 899409958329183,
+							"disabled": true,
+							"parameters": {
+								"seconds": ".1",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "tween-two-properties",
+							"objectClass": "Rectangle7",
+							"sid": 258448640420560,
+							"disabled": true,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "scale",
+								"end-x": "0.266667",
+								"end-y": "0.266667",
+								"time": ".1",
+								"ease": "noease",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"callFunction": "AnimateCard",
+							"sid": 180513667712625,
+							"parameters": [
+								"54"
+							]
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 904518977401687,
+							"parameters": {
+								"seconds": "1",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 508856928838188,
+							"parameters": {
+								"variable": "scene6State",
+								"value": "4"
+							}
+						},
+						{
+							"id": "set-layer-visible",
+							"objectClass": "System",
+							"sid": 500959265287177,
+							"parameters": {
+								"layer": "\"S6_Read\"",
+								"visibility": "invisible"
+							}
+						}
+					],
+					"sid": 573067285532344
+				},
+				{
+					"functionName": "AnimateCard",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [
+						{
+							"name": "UID",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"sid": 442437845315078
+						}
+					],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [],
+					"sid": 172488739829786,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "pick-by-evaluate",
+									"objectClass": "System",
+									"sid": 446474549716367,
+									"parameters": {
+										"object": "panels6",
+										"expression": "panels6.LayerName = \"S6_Read\""
+									}
+								},
+								{
+									"id": "pick-by-evaluate",
+									"objectClass": "System",
+									"sid": 958090929205673,
+									"parameters": {
+										"object": "panels6",
+										"expression": "panels6.UID = UID"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "tween-two-properties",
+									"objectClass": "panels6",
+									"sid": 346865690883915,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "size",
+										"end-x": "360",
+										"end-y": "360",
+										"time": ".1",
+										"ease": "easeoutback",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 904922477981038,
+									"parameters": {
+										"seconds": ".1",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "panels6",
+									"sid": 777505816658020,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "size",
+										"end-x": "290.133333",
+										"end-y": "290.133333",
+										"time": ".1",
+										"ease": "noease",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 485359921893994
+						}
+					]
+				}
+			],
+			"sid": 557675496987743
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Video And Scene Flow",
+			"description": "Video playback hooks, narration progression, and scene completion.",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-playback-event",
+							"objectClass": "Video",
+							"sid": 845360935753932,
+							"parameters": {
+								"event": "can-play-through"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "play",
+							"objectClass": "Video",
+							"sid": 429833707287226
+						},
+						{
+							"id": "set-layer-visible",
+							"objectClass": "System",
+							"sid": 170378680019237,
+							"parameters": {
+								"layer": "\"UI\"",
+								"visibility": "visible"
+							}
+						}
+					],
+					"sid": 768845195200454,
+					"disabled": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "pick-by-comparison",
+									"objectClass": "System",
+									"sid": 471140738322098,
+									"parameters": {
+										"object": "fade",
+										"expression": "fade.loader",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "tween-one-property",
+									"objectClass": "fade",
+									"sid": 384397841671993,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetOpacity",
+										"end-value": "0",
+										"time": ".5",
+										"ease": "default",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 614710871080465,
+							"disabled": true
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-playing",
+							"objectClass": "Video",
+							"sid": 826705996748385
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 132423117226374,
+							"parameters": {
+								"variable": "currentScene",
+								"comparison": 0,
+								"value": "6"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "log",
+							"objectClass": "Browser",
+							"sid": 434251202586406,
+							"parameters": {
+								"type": "log",
+								"message": "Video.PlaybackTime"
+							}
+						}
+					],
+					"sid": 379022148678616,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 303968284668700,
+									"parameters": {
+										"first-value": "Video.PlaybackTime",
+										"comparison": 5,
+										"second-value": "178.807"
+									}
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 803574124566015
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 993185902729737,
+									"parameters": {
+										"variable": "scene6State",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "pause",
+									"objectClass": "Video",
+									"sid": 686854761730494
+								},
+								{
+									"id": "set-opacity",
+									"objectClass": "ArrowPrompt",
+									"sid": 613995795062847,
+									"disabled": true,
+									"parameters": {
+										"opacity": "100"
+									}
+								},
+								{
+									"callFunction": "StartG",
+									"sid": 794189438936809
+								}
+							],
+							"sid": 811311865939348,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "pick-by-evaluate",
+											"objectClass": "System",
+											"sid": 999690883705909,
+											"parameters": {
+												"object": "starpanel",
+												"expression": "3starProgress.LayerName = \"S6_TracingActivity\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-opacity",
+											"objectClass": "starpanel",
+											"sid": 219671413544371,
+											"parameters": {
+												"opacity": "100"
+											}
+										}
+									],
+									"sid": 994713729381793
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 493546212502772,
+									"parameters": {
+										"first-value": "Video.PlaybackTime",
+										"comparison": 5,
+										"second-value": "188.281"
+									}
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 977624387059735
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 626739657771903,
+									"parameters": {
+										"variable": "scene6State",
+										"comparison": 0,
+										"value": "2"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "pause",
+									"objectClass": "Video",
+									"sid": 877684983998036,
+									"disabled": true
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 974186678059433,
+									"parameters": {
+										"variable": "scene6State",
+										"value": "3"
+									}
+								},
+								{
+									"id": "set-layer-visible",
+									"objectClass": "System",
+									"sid": 514248005003890,
+									"parameters": {
+										"layer": "\"S6_Read\"",
+										"visibility": "visible"
+									}
+								}
+							],
+							"sid": 923547464777243
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 391192416376689,
+							"parameters": {
+								"variable": "scene6State",
+								"comparison": 0,
+								"value": "2"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 564466932493398,
+							"parameters": {
+								"variable": "currentScene",
+								"comparison": 0,
+								"value": "6"
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 696937541853405
+						}
+					],
+					"actions": [
+						{
+							"id": "play",
+							"objectClass": "Video",
+							"sid": 419432615552819,
+							"disabled": true
+						},
+						{
+							"id": "log",
+							"objectClass": "Browser",
+							"sid": 658536735074820,
+							"parameters": {
+								"type": "log",
+								"message": "\"Resume\""
+							}
+						}
+					],
+					"sid": 535733546472470,
+					"disabled": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 400743782149009,
+							"parameters": {
+								"variable": "scene5State",
+								"comparison": 0,
+								"value": "6"
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 604907234395589
+						}
+					],
+					"actions": [
+						{
+							"id": "play",
+							"objectClass": "Video",
+							"sid": 634414393368306
+						},
+						{
+							"id": "log",
+							"objectClass": "Browser",
+							"sid": 286318098093255,
+							"parameters": {
+								"type": "log",
+								"message": "\"Resume\""
+							}
+						}
+					],
+					"sid": 800778301245299,
+					"disabled": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "has-ended",
+							"objectClass": "Video",
+							"sid": 164775268999294
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 512584845161892
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 952797196968640,
+							"parameters": {
+								"variable": "currentScene",
+								"comparison": 0,
+								"value": "6"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "log",
+							"objectClass": "Browser",
+							"sid": 929979527364108,
+							"parameters": {
+								"type": "log",
+								"message": "\"Ended\""
+							}
+						},
+						{
+							"id": "go-to-nextprevious-layout",
+							"objectClass": "System",
+							"sid": 203340416613253,
+							"disabled": true,
+							"parameters": {
+								"which": "next"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 856498708672347,
+							"disabled": true,
+							"parameters": {
+								"variable": "sceneState",
+								"value": "5"
+							}
+						},
+						{
+							"id": "set-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 281751608442665,
+							"parameters": {
+								"variable": "gameOVer",
+								"value": "true"
+							}
+						},
+						{
+							"id": "set-visible",
+							"objectClass": "Retry",
+							"sid": 610361672364645,
+							"parameters": {
+								"visibility": "visible"
+							}
+						}
+					],
+					"sid": 747193924309057,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "pick-by-evaluate",
+									"objectClass": "System",
+									"sid": 802174059303655,
+									"parameters": {
+										"object": "startbg",
+										"expression": "startbg.LayerName = \"UI\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-opacity",
+									"objectClass": "startbg",
+									"sid": 693100841792301,
+									"parameters": {
+										"opacity": "100"
+									}
+								}
+							],
+							"sid": 302265547059641
+						}
+					]
+				}
+			],
+			"sid": 876371373315485
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Functions",
+			"description": "Reusable Scene 6 helper events.",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"functionName": "StartG",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [],
+					"sid": 656398218817279,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 901807207632696,
+									"parameters": {
+										"variable": "scene6State",
+										"value": "1"
+									}
+								},
+								{
+									"id": "set-layer-visible",
+									"objectClass": "System",
+									"sid": 263691725941298,
+									"parameters": {
+										"layer": "\"S6_TracingActivity\"",
+										"visibility": "visible"
+									}
+								}
+							],
+							"sid": 360125271031294
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "pick-by-comparison",
+									"objectClass": "System",
+									"sid": 647478270326623,
+									"parameters": {
+										"object": "G",
+										"expression": "G.AnimationFrame",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "tween-one-property",
+									"objectClass": "G",
+									"sid": 747401821300776,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetY",
+										"end-value": "390.666667",
+										"time": "2",
+										"ease": "easeinoutsine",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 507187337932918,
+									"parameters": {
+										"seconds": "2",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 976358621199423,
+									"parameters": {
+										"variable": "scene6State",
+										"value": "1"
+									}
+								},
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 115702227672632,
+									"parameters": {
+										"variable": "canTrace",
+										"value": "true"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 734686076509249,
+									"parameters": {
+										"variable": "currentGX",
+										"value": "G.X"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 230669368928870,
+									"parameters": {
+										"variable": "currentGY",
+										"value": "G.Y"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 197815222897973,
+									"parameters": {
+										"variable": "totalCheckpoints",
+										"value": "17"
+									}
+								}
+							],
+							"sid": 820135023056954,
+							"children": [
+								{
+									"eventType": "script",
+									"language": "javascript",
+									"script": [
+										"MoveGuideHand(runtime, 0, 17);"
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [],
+									"sid": 830989568907837
+								}
+							]
+						}
+					]
+				}
+			],
+			"sid": 328448000046436
+		}
+	],
+	"sid": 139890323483836
+}

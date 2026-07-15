@@ -1,0 +1,64 @@
+{
+	"name": "Rectangle7",
+	"plugin-id": "Sprite",
+	"sid": 962228072577750,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 309457206409662
+		}
+	],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 1024,
+						"height": 1024,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 9735924,
+						"collisionPoly": {
+							"points": [
+								0.4912109375,
+								0.2451171875,
+								0.7021484375,
+								0.3408203125,
+								0.7509765625,
+								0.474609375,
+								0.7119140625,
+								0.625,
+								0.6689453125,
+								0.673828125,
+								0.4296875,
+								0.7353515625,
+								0.3486328125,
+								0.3046875
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 615374804048895,
+				"name": "Default",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

@@ -57,6 +57,7 @@ git clone https://github.com/AbhinavChemikala/codex-skills.git $tmp
 New-Item -ItemType Directory -Force "$HOME\.codex\skills" | Out-Null
 Copy-Item -LiteralPath "$tmp\construct3-organize-events" -Destination "$HOME\.codex\skills\construct3-organize-events" -Recurse -Force
 Copy-Item -LiteralPath "$tmp\construct3-pdf-scaffold" -Destination "$HOME\.codex\skills\construct3-pdf-scaffold" -Recurse -Force
+Copy-Item -LiteralPath "$tmp\construct3-pdf-scaffold-v2" -Destination "$HOME\.codex\skills\construct3-pdf-scaffold-v2" -Recurse -Force
 Copy-Item -LiteralPath "$tmp\construct3-resize-project" -Destination "$HOME\.codex\skills\construct3-resize-project" -Recurse -Force
 Copy-Item -LiteralPath "$tmp\pdf" -Destination "$HOME\.codex\skills\pdf" -Recurse -Force
 ```
@@ -69,6 +70,7 @@ Some older examples use `~/.agents/skills` instead of `~/.codex/skills`. If your
 | --- | --- |
 | `construct3-organize-events` | Organize Construct 3 event sheet JSON into readable top-level groups while preserving behavior. |
 | `construct3-pdf-scaffold` | Create a Construct 3 source project scaffold from a PDF story or activity document using the included template. |
+| `construct3-pdf-scaffold-v2` | Create a Construct 3 source project scaffold from a PDF story/activity document using the updated Letter G V2 template. |
 | `construct3-resize-project` | Resize Construct 3 source projects, including layouts, objects, event-sheet values, and simple script constants. |
 | `pdf` | Read, create, render, and review PDF files with layout-aware workflows. |
 

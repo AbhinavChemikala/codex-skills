@@ -1,0 +1,37 @@
+{
+	"name": "rope",
+	"plugin-id": "NinePatch",
+	"sid": 311367300517480,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "startUID",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 508968489976609
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Pin",
+			"name": "Pin",
+			"sid": 629379034242004
+		}
+	],
+	"effectTypes": [],
+	"image": {
+		"width": 1319,
+		"height": 51,
+		"originX": 0.5,
+		"originY": 0.5,
+		"originalSource": "",
+		"exportFormat": "lossless",
+		"exportQuality": 0.8,
+		"fileType": "image/png",
+		"imageSpriteId": 5900353,
+		"useCollisionPoly": true,
+		"tag": ""
+	}
+}

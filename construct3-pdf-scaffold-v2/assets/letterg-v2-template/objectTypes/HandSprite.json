@@ -1,0 +1,64 @@
+{
+	"name": "HandSprite",
+	"plugin-id": "Sprite",
+	"sid": 179124279243554,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 864276462805888
+		}
+	],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 200,
+						"height": 374,
+						"originX": 0.205,
+						"originY": 0.08021390374331551,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 6526631,
+						"collisionPoly": {
+							"points": [
+								0.2159468438538206,
+								0.008865248226950355,
+								0.9634551495016611,
+								0.3475177304964539,
+								1,
+								0.4521276595744681,
+								0.9534883720930233,
+								0.9521276595744681,
+								0.47840531561461797,
+								0.9964539007092199,
+								0.09966777408637874,
+								0.9273049645390071,
+								0.0033222591362126247,
+								0.4769503546099291
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 718215229700888,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

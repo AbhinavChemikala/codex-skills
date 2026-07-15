@@ -1,0 +1,16 @@
+{
+	"name": "activity1",
+	"plugin-id": "Text",
+	"sid": 564488659109031,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Pin",
+			"name": "Pin",
+			"sid": 481536826301132
+		}
+	],
+	"effectTypes": []
+}

@@ -1,0 +1,114 @@
+{
+	"name": "GrapeDropZpne",
+	"plugin-id": "Sprite",
+	"sid": 357073601126134,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "isUsed",
+			"type": "boolean",
+			"desc": "",
+			"show": true,
+			"sid": 837331397045165
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Pin",
+			"name": "Pin",
+			"sid": 999300213664192
+		}
+	],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 250,
+						"height": 250,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 4065175,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 512,
+						"height": 512,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 741244,
+						"collisionPoly": {
+							"points": [
+								0.44140625,
+								0.00390625,
+								0.564453125,
+								0.00390625,
+								0.71875,
+								0.052734375,
+								0.82421875,
+								0.123046875,
+								0.87890625,
+								0.177734375,
+								0.9453125,
+								0.27734375,
+								0.994140625,
+								0.4375,
+								0.994140625,
+								0.564453125,
+								0.8359375,
+								0.869140625,
+								0.787109375,
+								0.908203125,
+								0.6796875,
+								0.966796875,
+								0.568359375,
+								0.994140625,
+								0.4765625,
+								0.998046875,
+								0.43359375,
+								0.994140625,
+								0.166015625,
+								0.869140625,
+								0.109375,
+								0.806640625,
+								0.041015625,
+								0.689453125,
+								0.001953125,
+								0.478515625,
+								0.017578125,
+								0.388671875,
+								0.056640625,
+								0.27734375,
+								0.16796875,
+								0.130859375
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 884800321473502,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 0
+			}
+		],
+		"subfolders": []
+	}
+}

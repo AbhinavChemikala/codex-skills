@@ -1,0 +1,68 @@
+{
+	"name": "starpanel",
+	"plugin-id": "Sprite",
+	"sid": 973280266948978,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 800,
+						"height": 533,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 1338915,
+						"collisionPoly": {
+							"points": [
+								0.21375,
+								0.27392120075046905,
+								0.57375,
+								0.275797373358349,
+								0.84125,
+								0.32082551594746717,
+								0.92375,
+								0.34896810506566606,
+								0.975,
+								0.39399624765478425,
+								0.99,
+								0.49906191369606,
+								0.96125,
+								0.6078799249530957,
+								0.51625,
+								0.6810506566604128,
+								0.0525,
+								0.6022514071294559,
+								0.015,
+								0.45778611632270166,
+								0.0375,
+								0.37335834896810505,
+								0.1225,
+								0.3133208255159475
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 681538241547246,
+				"name": "Default",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

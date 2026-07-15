@@ -1,0 +1,408 @@
+{
+	"name": "Loader",
+	"events": [
+		{
+			"eventType": "variable",
+			"name": "VideoProgress",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 821915484820592
+		},
+		{
+			"eventType": "variable",
+			"name": "IsVideoReady",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 989683990018773
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Startup",
+			"description": "Loader startup state and initial scroll position.",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 565436992055007
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 131258313761849,
+							"parameters": {
+								"variable": "VideoProgress",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 274450325892864,
+							"parameters": {
+								"variable": "IsVideoReady",
+								"value": "false"
+							}
+						},
+						{
+							"id": "set-layer-visible",
+							"objectClass": "System",
+							"sid": 763742766267510,
+							"parameters": {
+								"layer": "\"UI\"",
+								"visibility": "invisible"
+							}
+						},
+						{
+							"id": "set-layer-visible",
+							"objectClass": "System",
+							"sid": 487227114960658,
+							"parameters": {
+								"layer": "\"S1_StartUI\"",
+								"visibility": "visible"
+							}
+						},
+						{
+							"id": "set-layer-interactive",
+							"objectClass": "System",
+							"sid": 702483803958917,
+							"parameters": {
+								"layer": "\"S1_StartUI\"",
+								"interactive": true
+							}
+						},
+						{
+							"callFunction": "SetSceneLayersActive",
+							"sid": 856302503549553,
+							"parameters": [
+								"1"
+							]
+						},
+						{
+							"id": "scroll-to-position",
+							"objectClass": "System",
+							"sid": 950795434667738,
+							"disabled": true,
+							"parameters": {
+								"x": "LayoutWidth/2",
+								"y": "LayoutHeight/2"
+							}
+						}
+					],
+					"sid": 361089229595950,
+					"children": [
+						{
+							"eventType": "script",
+							"language": "javascript",
+							"script": [
+								"const   savedCheckpoint = localStorage.getItem(\"letterg_checkpoint\");",
+								"const continueBtn = runtime.objects.Continue.getFirstInstance();",
+								"if (continueBtn) {",
+								"    if (savedCheckpoint) {",
+								"        continueBtn.isVisible = true;",
+								"    } else {",
+								"        continueBtn.isVisible = false;",
+								"    }",
+								"}",
+								"hideCustomLoader();"
+							]
+						}
+					]
+				}
+			],
+			"sid": 884444216170665
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Video Ready Transition",
+			"description": "Initial video-ready gate and entry into Scene 1.",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-playback-event",
+							"objectClass": "Video",
+							"sid": 271626893159251,
+							"parameters": {
+								"event": "played"
+							}
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 331835748586370,
+							"disabled": true,
+							"parameters": {
+								"variable": "IsVideoReady"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "play",
+							"objectClass": "Video",
+							"sid": 808496053155298,
+							"disabled": true
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 855905753811615,
+							"parameters": {
+								"variable": "VideoProgress",
+								"value": "100"
+							}
+						},
+						{
+							"id": "set-layer-visible",
+							"objectClass": "System",
+							"sid": 624283647936441,
+							"parameters": {
+								"layer": "\"Loader_BG\"",
+								"visibility": "invisible"
+							}
+						},
+						{
+							"id": "set-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 940051076475882,
+							"parameters": {
+								"variable": "IsVideoReady",
+								"value": "true"
+							}
+						},
+						{
+							"id": "set-layer-visible",
+							"objectClass": "System",
+							"sid": 303652995565655,
+							"parameters": {
+								"layer": "\"UI\"",
+								"visibility": "visible"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 951962354154864,
+							"parameters": {
+								"audio-file": {
+									"path": "bright garden music"
+								},
+								"loop": "looping",
+								"volume": "-10",
+								"stereo-pan": "0",
+								"tag-optional": "\"\""
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 324826730662003,
+							"disabled": true,
+							"parameters": {
+								"seconds": "1",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "set-layer-visible",
+							"objectClass": "System",
+							"sid": 650747343914318,
+							"disabled": true,
+							"parameters": {
+								"layer": "\"S1_StartUI\"",
+								"visibility": "visible"
+							}
+						},
+						{
+							"id": "set-layer-interactive",
+							"objectClass": "System",
+							"sid": 972370404387640,
+							"disabled": true,
+							"parameters": {
+								"layer": "\"S1_StartUI\"",
+								"interactive": true
+							}
+						},
+						{
+							"callFunction": "SetSceneLayersActive",
+							"sid": 488338968926815,
+							"parameters": [
+								"currentScene"
+							]
+						}
+					],
+					"sid": 421957952981873
+				}
+			],
+			"sid": 184946881927072
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Progress Model",
+			"description": "Loading progress value updates before and after video readiness.",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 505906216316354,
+							"parameters": {
+								"variable": "IsVideoReady"
+							},
+							"isInverted": true
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 612209993911043,
+							"parameters": {
+								"variable": "VideoProgress",
+								"comparison": 3,
+								"value": "90"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 523525637146728,
+							"parameters": {
+								"variable": "VideoProgress",
+								"value": "dt*7"
+							}
+						}
+					],
+					"sid": 251913507464607
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 104195397176433,
+							"parameters": {
+								"variable": "IsVideoReady"
+							},
+							"isInverted": true
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 450914767631233,
+							"parameters": {
+								"variable": "VideoProgress",
+								"comparison": 4,
+								"value": "90"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 284758417590687,
+							"parameters": {
+								"variable": "VideoProgress",
+								"comparison": 2,
+								"value": "98"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 555125109869103,
+							"parameters": {
+								"variable": "VideoProgress",
+								"value": "dt*2"
+							}
+						}
+					],
+					"sid": 599044141944748
+				}
+			],
+			"sid": 626691969192917
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Progress UI",
+			"description": "Loading bar and loading text updates.",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 217661993356511
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 155800893341013,
+							"parameters": {
+								"variable": "IsVideoReady"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "set-width",
+							"objectClass": "Loader",
+							"sid": 857089943235997,
+							"parameters": {
+								"width": "VideoProgress <= 0\r\n? 0\r\n: lerp(\r\n    Self.Width,\r\n    70.666667 + ((VideoProgress / 100) * 203.333333),\r\n    dt * 12\r\n)"
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "progressText",
+							"sid": 304684649114823,
+							"parameters": {
+								"text": "\"Loading ..\"&int(VideoProgress) & \"%\""
+							}
+						},
+						{
+							"id": "log",
+							"objectClass": "Browser",
+							"sid": 828357876215149,
+							"disabled": true,
+							"parameters": {
+								"type": "log",
+								"message": "\"Loading ..\"&int(VideoProgress) & \"%\""
+							}
+						}
+					],
+					"sid": 816573309332783
+				}
+			],
+			"sid": 735602607448704
+		}
+	],
+	"sid": 468257405037906
+}

@@ -1,0 +1,113 @@
+{
+	"name": "gugu",
+	"plugin-id": "Sprite",
+	"sid": 742433627815167,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 130797415340018
+		},
+		{
+			"behaviorId": "Sin",
+			"name": "Sine",
+			"sid": 349739862536312
+		}
+	],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 129,
+						"height": 194,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 6200168,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 512,
+						"height": 512,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 1162411,
+						"collisionPoly": {
+							"points": [
+								0.6943359375,
+								0.216796875,
+								0.64453125,
+								0.8095703125,
+								0.4521484375,
+								0.8232421875,
+								0.322265625,
+								0.74609375,
+								0.3427734375,
+								0.2177734375
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 290,
+						"height": 400,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 8043640,
+						"collisionPoly": {
+							"points": [
+								0.2517241379310345,
+								0.0525,
+								0.5,
+								0.06,
+								0.7137931034482758,
+								0.1225,
+								0.9241379310344827,
+								0.3625,
+								0.8724137931034482,
+								0.885,
+								0.4793103448275862,
+								0.94,
+								0.24482758620689654,
+								0.915,
+								0.041379310344827586,
+								0.0925
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 875057436940170,
+				"name": "Default",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 0
+			}
+		],
+		"subfolders": []
+	}
+}

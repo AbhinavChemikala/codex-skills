@@ -1,0 +1,96 @@
+{
+	"name": "image2",
+	"plugin-id": "Sprite",
+	"sid": 419822800196025,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 927984567271652
+		}
+	],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 1024,
+						"height": 1024,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 2526540,
+						"collisionPoly": {
+							"points": [
+								0.673828125,
+								0.30078125,
+								0.77734375,
+								0.3828125,
+								0.8095703125,
+								0.4541015625,
+								0.8095703125,
+								0.6611328125,
+								0.765625,
+								0.6806640625,
+								0.4619140625,
+								0.69921875,
+								0.1923828125,
+								0.6533203125,
+								0.2099609375,
+								0.4541015625,
+								0.279296875,
+								0.3447265625,
+								0.35546875,
+								0.3291015625
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 1024,
+						"height": 1024,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 7310689,
+						"collisionPoly": {
+							"points": [
+								0.1416015625,
+								0.1083984375,
+								0.8916015625,
+								0.140625,
+								0.859375,
+								0.8896484375,
+								0.109375,
+								0.8564453125
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 312001252628178,
+				"name": "Default",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 0
+			}
+		],
+		"subfolders": []
+	}
+}

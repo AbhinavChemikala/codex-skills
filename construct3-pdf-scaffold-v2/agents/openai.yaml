@@ -1,0 +1,4 @@
+interface:
+  display_name: "Construct 3 PDF Scaffold V2"
+  short_description: "Scaffold Construct 3 projects from PDFs"
+  default_prompt: "Use $construct3-pdf-scaffold-v2 to create a Construct 3 source scaffold from this PDF."

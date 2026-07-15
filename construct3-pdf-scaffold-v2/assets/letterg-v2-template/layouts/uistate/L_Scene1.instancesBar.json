@@ -1,0 +1,160 @@
+{
+	"instanceFolderJson": {
+		"items": [],
+		"subfolders": []
+	},
+	"instanceFolderUIStateJson": {
+		"expanded": true,
+		"subfolders": [],
+		"misc": {
+			"global": true,
+			"layout": []
+		}
+	},
+	"instanceFolderItemsJson": [
+		{
+			"sid": 788004448521183,
+			"expanded": true
+		},
+		{
+			"sid": 664684116247896,
+			"expanded": true
+		},
+		{
+			"sid": 780173056770793,
+			"expanded": true
+		},
+		{
+			"sid": 133980191923369,
+			"expanded": true
+		},
+		{
+			"sid": 183621159656690,
+			"expanded": true
+		},
+		{
+			"sid": 339809135393941,
+			"expanded": true
+		},
+		{
+			"sid": 424256282903660,
+			"expanded": true
+		},
+		{
+			"sid": 308884052130674,
+			"expanded": true
+		},
+		{
+			"sid": 281437771705247,
+			"expanded": true
+		},
+		{
+			"sid": 461876353283702,
+			"expanded": true
+		},
+		{
+			"sid": 887344449360683,
+			"expanded": true
+		},
+		{
+			"sid": 412975037852903,
+			"expanded": true
+		},
+		{
+			"sid": 618505222870623,
+			"expanded": true
+		},
+		{
+			"sid": 519313610752616,
+			"expanded": true
+		},
+		{
+			"sid": 289252697847867,
+			"expanded": true
+		},
+		{
+			"sid": 821622580692697,
+			"expanded": true
+		},
+		{
+			"sid": 103823161205445,
+			"expanded": true
+		},
+		{
+			"sid": 287093015165785,
+			"expanded": true
+		},
+		{
+			"sid": 858620275875507,
+			"expanded": true
+		},
+		{
+			"sid": 726868594358203,
+			"expanded": true
+		},
+		{
+			"sid": 942736540702591,
+			"expanded": true
+		},
+		{
+			"sid": 496139262210236,
+			"expanded": true
+		},
+		{
+			"sid": 859075761138272,
+			"expanded": true
+		},
+		{
+			"sid": 430300141739967,
+			"expanded": true
+		},
+		{
+			"sid": 565108264947173,
+			"expanded": true
+		},
+		{
+			"sid": 460827057620768,
+			"expanded": true
+		},
+		{
+			"sid": 245774771196868,
+			"expanded": true
+		},
+		{
+			"sid": 652035690168130,
+			"expanded": true
+		},
+		{
+			"sid": 758466021435882,
+			"expanded": true
+		},
+		{
+			"sid": 902369124651560,
+			"expanded": true
+		},
+		{
+			"sid": 694035686831160,
+			"expanded": true
+		},
+		{
+			"sid": 116431697922855,
+			"expanded": true
+		},
+		{
+			"sid": 372199624919936,
+			"expanded": true
+		},
+		{
+			"sid": 407841653138166,
+			"expanded": true
+		},
+		{
+			"sid": 581499906469393,
+			"expanded": true
+		},
+		{
+			"sid": 992460603133010,
+			"expanded": true
+		}
+	]
+}

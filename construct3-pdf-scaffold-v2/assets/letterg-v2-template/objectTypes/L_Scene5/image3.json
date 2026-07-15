@@ -1,0 +1,106 @@
+{
+	"name": "image3",
+	"plugin-id": "Sprite",
+	"sid": 561596874928387,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 616486716245473
+		}
+	],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 85,
+						"height": 113,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 4975151,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 512,
+						"height": 512,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 3624858,
+						"collisionPoly": {
+							"points": [
+								0.4296875,
+								0,
+								0.58984375,
+								0.076171875,
+								0.888671875,
+								0.2890625,
+								0.9140625,
+								0.43359375,
+								0.603515625,
+								0.962890625,
+								0.39453125,
+								0.9453125,
+								0.091796875,
+								0.3515625,
+								0.333984375,
+								0.015625
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 1024,
+						"height": 1024,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 1215407,
+						"collisionPoly": {
+							"points": [
+								0.1416015625,
+								0.1083984375,
+								0.8916015625,
+								0.140625,
+								0.859375,
+								0.8896484375,
+								0.109375,
+								0.8564453125
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 351498683351036,
+				"name": "Default",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 0
+			}
+		],
+		"subfolders": []
+	}
+}
